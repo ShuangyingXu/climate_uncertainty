@@ -1,0 +1,24 @@
+# Regional definitions for JJA temperature indicators
+# These regions are resolved using exact IPCC AR6 land polygons via regionmask.
+# The indicator script maps each `ar6_id` to regionmask.defined_regions.ar6.land.
+
+regions:
+  - id: EEU
+    label: Europe
+    method: ipcc_ar6_land
+    ar6_id: EEU
+
+  - id: NEU
+    label: Northern Europe
+    method: ipcc_ar6_land
+    ar6_id: NEU
+
+  - id: WCE
+    label: Central/West Europe
+    method: ipcc_ar6_land
+    ar6_id: WCE
+
+  - id: MED
+    label: Mediterranean
+    method: ipcc_ar6_land
+    ar6_id: MED

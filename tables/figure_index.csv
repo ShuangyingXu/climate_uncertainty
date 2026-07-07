@@ -1,0 +1,4 @@
+figure_id,path,status,source,notes
+uncertainty_contributions,figures/uncertainty_contributions.png,ok,tables/uncertainty_components.csv,Stacked contribution plot by region-period
+uncertainty_variance_components,figures/uncertainty_variance_components.png,ok,tables/uncertainty_components.csv,Bar plot of U_internal and U_model
+bootstrap_ci_c_model,figures/bootstrap_ci_c_model.png,ok,tables/bootstrap_ci.csv,Median and percentile intervals for C_model

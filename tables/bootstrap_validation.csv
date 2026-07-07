@@ -1,0 +1,9 @@
+region,period,status,requested_boot,generated_boot,requested_balanced_iter,generated_balanced_iter,message
+EEU,2041-2070,single_model_only,1000,1000,200,200,Bootstrap ran with one model; model variance remains zero
+EEU,2071-2099,single_model_only,1000,1000,200,200,Bootstrap ran with one model; model variance remains zero
+MED,2041-2070,single_model_only,1000,1000,200,200,Bootstrap ran with one model; model variance remains zero
+MED,2071-2099,single_model_only,1000,1000,200,200,Bootstrap ran with one model; model variance remains zero
+NEU,2041-2070,single_model_only,1000,1000,200,200,Bootstrap ran with one model; model variance remains zero
+NEU,2071-2099,single_model_only,1000,1000,200,200,Bootstrap ran with one model; model variance remains zero
+WCE,2041-2070,single_model_only,1000,1000,200,200,Bootstrap ran with one model; model variance remains zero
+WCE,2071-2099,single_model_only,1000,1000,200,200,Bootstrap ran with one model; model variance remains zero

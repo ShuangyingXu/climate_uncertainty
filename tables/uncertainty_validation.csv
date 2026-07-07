@@ -1,0 +1,9 @@
+region,period,status,n_models,n_members_total,message
+EEU,2041-2070,single_model_only,1,50,Model uncertainty set to 0 because only one model is available
+EEU,2071-2099,single_model_only,1,50,Model uncertainty set to 0 because only one model is available
+MED,2041-2070,single_model_only,1,50,Model uncertainty set to 0 because only one model is available
+MED,2071-2099,single_model_only,1,50,Model uncertainty set to 0 because only one model is available
+NEU,2041-2070,single_model_only,1,50,Model uncertainty set to 0 because only one model is available
+NEU,2071-2099,single_model_only,1,50,Model uncertainty set to 0 because only one model is available
+WCE,2041-2070,single_model_only,1,50,Model uncertainty set to 0 because only one model is available
+WCE,2071-2099,single_model_only,1,50,Model uncertainty set to 0 because only one model is available

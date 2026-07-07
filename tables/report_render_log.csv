@@ -1,0 +1,2 @@
+timestamp_utc,format,status,output_path,message
+2026-07-06T18:43:59.447616+00:00,pdf,missing_quarto,,Quarto executable was not found on PATH

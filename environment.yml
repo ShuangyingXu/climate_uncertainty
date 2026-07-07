@@ -1,0 +1,25 @@
+name: mmleav2-uncertainty
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - xarray
+  - dask
+  - netcdf4
+  - bottleneck
+  - pyyaml
+  - matplotlib
+  - seaborn
+  - scipy
+  - jupyterlab
+  - ipykernel
+  - jupytext
+  - pyarrow
+  - pip
+  - pip:
+      - rioxarray
+      - regionmask
+      - tqdm
+      - typer

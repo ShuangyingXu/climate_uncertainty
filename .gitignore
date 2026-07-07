@@ -1,0 +1,12 @@
+AGENTS.md
+.vscode/settings.json
+.github/copilot-instructions.md
+.agents/skills/climate-uncertainty-seminar-skill-v1/SKILL.md
+.agents/skills/climate-uncertainty-seminar-skill-v1/scripts/validate_climate_uncertainty_plan.py
+.agents/skills/climate-uncertainty-seminar-skill-v1/scripts/compute_uncertainty_components.py
+.agents/skills/climate-uncertainty-seminar-skill-v1/references/workflow_reference.md
+.agents/skills/climate-uncertainty-seminar-skill-v1/references/test_cases.md
+.agents/skills/climate-uncertainty-seminar-skill-v1/references/ideal_output_example.md
+.agents/skills/climate-uncertainty-seminar-skill-v1/references/corrections_log.md
+data/interim/regional_jja_annual.csv
+*.nc

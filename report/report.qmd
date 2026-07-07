@@ -1,0 +1,63 @@
+---
+title: "Statistical Decomposition of Uncertainty in Regional Summer Temperature Change"
+subtitle: "MMLEAv2 seminar report"
+author: "TODO: Your Name"
+format:
+  pdf:
+    toc: true
+  docx:
+    toc: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## Project Scope
+
+This report summarizes uncertainty decomposition for regional JJA temperature change using MMLEAv2 SSP370 large ensembles.
+
+## Data and Models
+
+- Dataset: MMLEAv2
+- Variable: `tas`
+- Models: ACCESS-ESM1-5, CanESM5, CESM2, E3SMv2, MPI-GE CMIP6
+- Baseline: 1981-2010
+- Future periods: 2041-2070 and 2071-2099/2100 (depending on availability)
+
+## Methods
+
+Main decomposition equations:
+
+$$
+U_{total} = U_{internal} + U_{model}
+$$
+
+$$
+C_{internal} = \frac{U_{internal}}{U_{total}}, \quad C_{model} = \frac{U_{model}}{U_{total}}
+$$
+
+## Results
+
+TODO: insert key tables and figures after running scripts 01-05.
+
+## Robustness
+
+- Hierarchical bootstrap confidence intervals
+- Balanced 20-member sensitivity analysis
+
+## Limitations
+
+- Scenario uncertainty is optional and treated as secondary
+- Results depend on available MMLEAv2 members and period completeness
+
+## Reproducibility
+
+Run pipeline scripts in order:
+
+1. `python scripts/01_make_manifest.py`
+2. `python scripts/02_compute_indicators.py`
+3. `python scripts/03_compute_uncertainty.py`
+4. `python scripts/04_bootstrap.py`
+5. `python scripts/05_plot_figures.py`
+6. `python scripts/06_render_report.py`
