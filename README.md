@@ -7,8 +7,9 @@ Repository initialization for the seminar topic:
 ## Current status
 
 - Project structure initialized.
-- No raw climate data downloaded yet.
-- Scripts and notebooks are scaffolded with placeholders.
+- Raw MMLEAv2 NetCDF files are present under `data/raw/`, list in `data_manifest.csv`
+- Core pipeline scripts are implemented (manifest, indicators, uncertainty, bootstrap, figures, report).
+- Generated outputs are available under `data/interim/`, `data/processed/`, `tables/`, `figures/`, and `report/`.
 
 ## Important guardrails
 
@@ -17,8 +18,6 @@ Repository initialization for the seminar topic:
 - Main scenario: SSP370
 - Main models: ACCESS-ESM1-5, CanESM5, CESM2, E3SMv2, MPI-GE CMIP6
 - Main analysis: all available members by model (equal model-level weighting)
-- Balanced 20-member design: sensitivity only
-- Scenario uncertainty: optional, secondary
 
 ## Setup
 
@@ -51,8 +50,18 @@ TODO(GDEX): configure local access/sync from GDEX before running full processing
 ```text
 data/
   raw/
+    ... (MMLEAv2 NetCDF files)
   interim/
+    bootstrap_replicates.csv
+    model_period_stats.csv
+    model_snr_internal.csv
+    regional_jja_annual.csv
+    regional_period_tas.csv
+    region_grid_cells.csv
   processed/
+    indicators.csv
+    model_forced_response.csv
+    multimodel_forced_response.csv
 metadata/
   selected_models.csv
   regions.yml
@@ -68,7 +77,20 @@ scripts/
   05_plot_figures.py
   06_render_report.py
 figures/
+  bootstrap_ci_c_model.png
+  snr_internal_total.png
+  uncertainty_contributions.png
+  uncertainty_variance_components.png
 tables/
+  balanced20_sensitivity.csv
+  bootstrap_ci.csv
+  bootstrap_validation.csv
+  figure_index.csv
+  indicator_validation.csv
+  report_render_log.csv
+  snr_metrics.csv
+  uncertainty_components.csv
+  uncertainty_validation.csv
 report/
   report.qmd
   report.pdf
