@@ -12,6 +12,7 @@ import pandas as pd
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Create seminar figures from uncertainty outputs")
     parser.add_argument("--uncertainty", default="tables/uncertainty_components.csv")
+    parser.add_argument("--snr", default="tables/snr_metrics.csv")
     parser.add_argument("--bootstrap-ci", default="tables/bootstrap_ci.csv")
     parser.add_argument("--output-dir", default="figures")
     parser.add_argument("--figure-index", default="tables/figure_index.csv")
@@ -37,6 +38,7 @@ def main() -> None:
     args = parse_args()
 
     uncertainty_path = Path(args.uncertainty)
+    snr_path = Path(args.snr)
     bootstrap_ci_path = Path(args.bootstrap_ci)
     output_dir = Path(args.output_dir)
     figure_index_path = Path(args.figure_index)
@@ -104,6 +106,59 @@ def main() -> None:
                 "status": "ok",
                 "source": str(uncertainty_path.as_posix()),
                 "notes": "Bar plot of U_internal and U_model",
+            }
+        )
+
+    if snr_path.exists():
+        snr_df = pd.read_csv(snr_path)
+        if snr_df.empty:
+            snr_placeholder = output_dir / "snr_placeholder.png"
+            make_placeholder(snr_placeholder, "No SNR metrics available")
+            figure_rows.append(
+                {
+                    "figure_id": "snr_internal_total",
+                    "path": str(snr_placeholder.as_posix()),
+                    "status": "placeholder",
+                    "source": str(snr_path.as_posix()),
+                    "notes": "SNR table exists but is empty",
+                }
+            )
+        else:
+            plot_snr = snr_df.copy()
+            plot_snr["region_period"] = plot_snr["region"].astype(str) + " | " + plot_snr["period"].astype(str)
+            plot_snr = plot_snr.sort_values(["region", "period"]).reset_index(drop=True)
+
+            x = np.arange(len(plot_snr))
+            fig_snr, ax_snr = plt.subplots(figsize=(10, 5.5))
+            ax_snr.bar(x - 0.2, plot_snr["snr_internal"], width=0.4, label="SNR internal")
+            ax_snr.bar(x + 0.2, plot_snr["snr_total"], width=0.4, label="SNR total")
+            ax_snr.axhline(1.0, color="gray", linestyle="--", linewidth=1.0)
+            ax_snr.axhline(2.0, color="gray", linestyle=":", linewidth=1.0)
+            ax_snr.set_xticks(x)
+            ax_snr.set_xticklabels(plot_snr["region_period"], rotation=45, ha="right")
+            ax_snr.set_ylabel("Signal-to-noise ratio")
+            ax_snr.set_title("Regional warming SNR (internal vs total uncertainty)")
+            ax_snr.legend()
+
+            snr_plot_path = output_dir / "snr_internal_total.png"
+            save_figure(fig_snr, snr_plot_path)
+            figure_rows.append(
+                {
+                    "figure_id": "snr_internal_total",
+                    "path": str(snr_plot_path.as_posix()),
+                    "status": "ok",
+                    "source": str(snr_path.as_posix()),
+                    "notes": "Grouped bars for snr_internal and snr_total with reference lines at 1 and 2",
+                }
+            )
+    else:
+        figure_rows.append(
+            {
+                "figure_id": "snr_internal_total",
+                "path": "",
+                "status": "missing_input",
+                "source": str(snr_path.as_posix()),
+                "notes": "SNR metrics input table was not found",
             }
         )
 

@@ -11,7 +11,11 @@ import pandas as pd
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Compute internal and model uncertainty components")
     parser.add_argument("--indicators", default="data/processed/indicators.csv")
+    parser.add_argument("--model-forced", default="data/processed/model_forced_response.csv")
+    parser.add_argument("--multimodel-forced", default="data/processed/multimodel_forced_response.csv")
     parser.add_argument("--output", default="tables/uncertainty_components.csv")
+    parser.add_argument("--snr-output", default="tables/snr_metrics.csv")
+    parser.add_argument("--model-snr-output", default="data/interim/model_snr_internal.csv")
     parser.add_argument("--model-details-output", default="data/interim/model_period_stats.csv")
     parser.add_argument("--validation-output", default="tables/uncertainty_validation.csv")
     return parser.parse_args()
@@ -104,19 +108,137 @@ def compute_components(model_stats: pd.DataFrame) -> tuple[pd.DataFrame, pd.Data
     return components, validation
 
 
+def pick_signal_column(df: pd.DataFrame, candidates: list[str]) -> str:
+    for col in candidates:
+        if col in df.columns:
+            return col
+    raise ValueError(f"None of the expected signal columns exist: {candidates}")
+
+
+def sigma_from_variance(variance: pd.Series) -> pd.Series:
+    return np.sqrt(variance.where(variance >= 0.0, np.nan))
+
+
+def compute_snr_metrics(components: pd.DataFrame, multimodel_forced: pd.DataFrame) -> pd.DataFrame:
+    if components.empty:
+        return pd.DataFrame(
+            columns=[
+                "region",
+                "period",
+                "signal_mean",
+                "sigma_internal",
+                "sigma_model",
+                "sigma_total",
+                "snr_internal",
+                "snr_total",
+            ]
+        )
+
+    signal_col = pick_signal_column(
+        multimodel_forced,
+        ["multi_model_forced_response_k", "multi_model_forced_response_c"],
+    )
+    forced = multimodel_forced[["region", "period", signal_col]].copy()
+    forced = forced.rename(columns={signal_col: "signal_mean"})
+
+    merged = components.merge(forced, on=["region", "period"], how="left")
+    merged["sigma_internal"] = sigma_from_variance(merged["U_internal"])
+    merged["sigma_model"] = sigma_from_variance(merged["U_model"])
+    merged["sigma_total"] = sigma_from_variance(merged["U_total"])
+    merged["snr_internal"] = np.where(
+        merged["sigma_internal"] > 0,
+        np.abs(merged["signal_mean"]) / merged["sigma_internal"],
+        np.nan,
+    )
+    merged["snr_total"] = np.where(
+        merged["sigma_total"] > 0,
+        np.abs(merged["signal_mean"]) / merged["sigma_total"],
+        np.nan,
+    )
+
+    return merged[
+        [
+            "region",
+            "period",
+            "signal_mean",
+            "sigma_internal",
+            "sigma_model",
+            "sigma_total",
+            "snr_internal",
+            "snr_total",
+        ]
+    ].sort_values(["region", "period"]).reset_index(drop=True)
+
+
+def compute_model_specific_snr(model_forced: pd.DataFrame, model_stats: pd.DataFrame) -> pd.DataFrame:
+    if model_forced.empty or model_stats.empty:
+        return pd.DataFrame(
+            columns=[
+                "model",
+                "region",
+                "period",
+                "signal_model_mean",
+                "sigma_internal_model",
+                "snr_internal_model",
+                "n_members",
+                "model_status",
+            ]
+        )
+
+    signal_col = pick_signal_column(model_forced, ["forced_response_k", "forced_response_c"])
+    forced = model_forced[["model", "region", "period", signal_col, "status"]].copy()
+    forced = forced.rename(columns={signal_col: "signal_model_mean", "status": "model_status"})
+
+    merged = forced.merge(
+        model_stats[["model", "region", "period", "n_members", "internal_variance"]],
+        on=["model", "region", "period"],
+        how="inner",
+    )
+    merged["sigma_internal_model"] = sigma_from_variance(merged["internal_variance"])
+    merged["snr_internal_model"] = np.where(
+        merged["sigma_internal_model"] > 0,
+        np.abs(merged["signal_model_mean"]) / merged["sigma_internal_model"],
+        np.nan,
+    )
+
+    return merged[
+        [
+            "model",
+            "region",
+            "period",
+            "signal_model_mean",
+            "sigma_internal_model",
+            "snr_internal_model",
+            "n_members",
+            "model_status",
+        ]
+    ].sort_values(["model", "region", "period"]).reset_index(drop=True)
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
     args = parse_args()
 
     input_path = Path(args.indicators)
+    model_forced_path = Path(args.model_forced)
+    multimodel_forced_path = Path(args.multimodel_forced)
     output_path = Path(args.output)
+    snr_output_path = Path(args.snr_output)
+    model_snr_output_path = Path(args.model_snr_output)
     model_details_path = Path(args.model_details_output)
     validation_path = Path(args.validation_output)
 
     if not input_path.exists():
         raise FileNotFoundError(f"Indicators file not found: {input_path}")
+    if not model_forced_path.exists():
+        raise FileNotFoundError(f"Model forced-response file not found: {model_forced_path}")
+    if not multimodel_forced_path.exists():
+        raise FileNotFoundError(f"Multi-model forced-response file not found: {multimodel_forced_path}")
 
     indicators = pd.read_csv(input_path)
+    model_forced = pd.read_csv(model_forced_path)
+    multimodel_forced = pd.read_csv(multimodel_forced_path)
+
     required = {"model", "member", "region", "period", "value"}
     missing = required.difference(indicators.columns)
     if missing:
@@ -127,8 +249,12 @@ def main() -> None:
 
     model_stats = model_level_stats(indicators)
     components, validation = compute_components(model_stats)
+    snr_metrics = compute_snr_metrics(components, multimodel_forced)
+    model_specific_snr = compute_model_specific_snr(model_forced, model_stats)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    snr_output_path.parent.mkdir(parents=True, exist_ok=True)
+    model_snr_output_path.parent.mkdir(parents=True, exist_ok=True)
     model_details_path.parent.mkdir(parents=True, exist_ok=True)
     validation_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -164,6 +290,54 @@ def main() -> None:
         columns=["region", "period", "model", "n_members", "model_mean", "internal_variance", "status"]
     )
 
+    snr_metrics = snr_metrics[
+        [
+            "region",
+            "period",
+            "signal_mean",
+            "sigma_internal",
+            "sigma_model",
+            "sigma_total",
+            "snr_internal",
+            "snr_total",
+        ]
+    ] if not snr_metrics.empty else pd.DataFrame(
+        columns=[
+            "region",
+            "period",
+            "signal_mean",
+            "sigma_internal",
+            "sigma_model",
+            "sigma_total",
+            "snr_internal",
+            "snr_total",
+        ]
+    )
+
+    model_specific_snr = model_specific_snr[
+        [
+            "model",
+            "region",
+            "period",
+            "signal_model_mean",
+            "sigma_internal_model",
+            "snr_internal_model",
+            "n_members",
+            "model_status",
+        ]
+    ] if not model_specific_snr.empty else pd.DataFrame(
+        columns=[
+            "model",
+            "region",
+            "period",
+            "signal_model_mean",
+            "sigma_internal_model",
+            "snr_internal_model",
+            "n_members",
+            "model_status",
+        ]
+    )
+
     validation = validation[
         ["region", "period", "status", "n_models", "n_members_total", "message"]
     ] if not validation.empty else pd.DataFrame(
@@ -172,10 +346,14 @@ def main() -> None:
 
     components.to_csv(output_path, index=False)
     model_stats.to_csv(model_details_path, index=False)
+    snr_metrics.to_csv(snr_output_path, index=False)
+    model_specific_snr.to_csv(model_snr_output_path, index=False)
     validation.to_csv(validation_path, index=False)
 
     logging.info("Wrote uncertainty components to %s", output_path)
     logging.info("Wrote model-level intermediate stats to %s", model_details_path)
+    logging.info("Wrote SNR diagnostics to %s", snr_output_path)
+    logging.info("Wrote model-specific internal SNR diagnostics to %s", model_snr_output_path)
     logging.info("Wrote uncertainty validation summary to %s", validation_path)
 
 

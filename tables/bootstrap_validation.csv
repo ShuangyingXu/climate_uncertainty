@@ -1,9 +1,13 @@
 region,period,status,requested_boot,generated_boot,requested_balanced_iter,generated_balanced_iter,message
-EEU,2041-2070,single_model_only,1000,1000,200,200,Bootstrap ran with one model; model variance remains zero
-EEU,2071-2099,single_model_only,1000,1000,200,200,Bootstrap ran with one model; model variance remains zero
-MED,2041-2070,single_model_only,1000,1000,200,200,Bootstrap ran with one model; model variance remains zero
-MED,2071-2099,single_model_only,1000,1000,200,200,Bootstrap ran with one model; model variance remains zero
-NEU,2041-2070,single_model_only,1000,1000,200,200,Bootstrap ran with one model; model variance remains zero
-NEU,2071-2099,single_model_only,1000,1000,200,200,Bootstrap ran with one model; model variance remains zero
-WCE,2041-2070,single_model_only,1000,1000,200,200,Bootstrap ran with one model; model variance remains zero
-WCE,2071-2099,single_model_only,1000,1000,200,200,Bootstrap ran with one model; model variance remains zero
+EEU,2011-2040,ok,1000,1000,200,200,Bootstrap and balanced sensitivity computed
+EEU,2041-2070,ok,1000,1000,200,200,Bootstrap and balanced sensitivity computed
+EEU,2071-2099,ok,1000,1000,200,200,Bootstrap and balanced sensitivity computed
+MED,2011-2040,ok,1000,1000,200,200,Bootstrap and balanced sensitivity computed
+MED,2041-2070,ok,1000,1000,200,200,Bootstrap and balanced sensitivity computed
+MED,2071-2099,ok,1000,1000,200,200,Bootstrap and balanced sensitivity computed
+NEU,2011-2040,ok,1000,1000,200,200,Bootstrap and balanced sensitivity computed
+NEU,2041-2070,ok,1000,1000,200,200,Bootstrap and balanced sensitivity computed
+NEU,2071-2099,ok,1000,1000,200,200,Bootstrap and balanced sensitivity computed
+WCE,2011-2040,ok,1000,1000,200,200,Bootstrap and balanced sensitivity computed
+WCE,2041-2070,ok,1000,1000,200,200,Bootstrap and balanced sensitivity computed
+WCE,2071-2099,ok,1000,1000,200,200,Bootstrap and balanced sensitivity computed

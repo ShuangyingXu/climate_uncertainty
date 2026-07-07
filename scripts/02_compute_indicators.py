@@ -13,15 +13,19 @@ import yaml
 
 BASELINE_START = 1981
 BASELINE_END = 2010
-FUTURE_PERIODS = [("2041-2070", 2041, 2070), ("2071-2099", 2071, 2099)]
+FUTURE_PERIODS = [
+    ("2011-2040", 2011, 2040),
+    ("2041-2070", 2041, 2070),
+    ("2071-2099", 2071, 2099),
+]
 TAS_PERIODS = [
     ("1981-2010", 1981, 2010),
-    ("2021-2050", 2021, 2050),
+    ("2011-2040", 2011, 2040),
     ("2041-2070", 2041, 2070),
     ("2071-2099", 2071, 2099),
 ]
 FORCED_RESPONSE_PERIODS = [
-    ("2021-2050", 2021, 2050),
+    ("2011-2040", 2011, 2040),
     ("2041-2070", 2041, 2070),
     ("2071-2099", 2071, 2099),
 ]
@@ -241,10 +245,11 @@ def aggregate_forced_responses(member_forced: pd.DataFrame) -> tuple[pd.DataFram
     return model_df, multimodel_df
 
 
-def records_for_file(
-    row: pd.Series,
+def records_for_member(
+    member_rows: pd.DataFrame,
     manifest_path: Path,
     regions: list[dict],
+    grid_regions_written: set[str],
 ) -> tuple[
     list[dict[str, object]],
     list[dict[str, object]],
@@ -260,12 +265,19 @@ def records_for_file(
     member_forced_rows: list[dict[str, object]] = []
     grid_rows: list[dict[str, object]] = []
 
-    model = str(row.get("model", "")).strip()
-    member = str(row.get("member", "")).strip()
-    variable = str(row.get("variable", "tas") or "tas").strip()
-    path = resolve_manifest_path(str(row.get("path", "")).strip(), manifest_path)
+    if member_rows.empty:
+        return indicator_rows, validation_rows, interim_rows, period_tas_rows, member_forced_rows, grid_rows
 
-    def add_failure(region_id: str, status: str, message: str) -> None:
+    model = str(member_rows.iloc[0].get("model", "")).strip()
+    member = str(member_rows.iloc[0].get("member", "")).strip()
+
+    member_paths: list[str] = []
+    for _, source_row in member_rows.iterrows():
+        resolved = resolve_manifest_path(str(source_row.get("path", "")).strip(), manifest_path)
+        member_paths.append(str(resolved.as_posix()))
+    member_path_summary = ";".join(sorted(set(member_paths)))
+
+    def add_failure(region_id: str, status: str, message: str, baseline_available: int = 0) -> None:
         for period_name, period_start, period_end in FUTURE_PERIODS:
             indicator_rows.append(
                 {
@@ -282,9 +294,9 @@ def records_for_file(
                     "member": member,
                     "region": region_id,
                     "period": period_name,
-                    "path": str(path.as_posix()),
+                    "path": member_path_summary,
                     "status": status,
-                    "baseline_years_available": 0,
+                    "baseline_years_available": baseline_available,
                     "baseline_years_expected": BASELINE_END - BASELINE_START + 1,
                     "future_years_available": 0,
                     "future_years_expected": period_end - period_start + 1,
@@ -303,10 +315,10 @@ def records_for_file(
                     "end_year": end,
                     "tas_jja_mean_k": np.nan,
                     "tas_jja_mean_c": np.nan,
-                    "years_available": 0,
+                    "years_available": baseline_available if period_name == "1981-2010" else 0,
                     "years_expected": end - start + 1,
                     "status": status,
-                    "path": str(path.as_posix()),
+                    "path": member_path_summary,
                 }
             )
 
@@ -320,59 +332,82 @@ def records_for_file(
                     "forced_response_k": np.nan,
                     "forced_response_c": np.nan,
                     "status": status,
-                    "path": str(path.as_posix()),
+                    "path": member_path_summary,
                 }
             )
+    sources: list[dict[str, object]] = []
+    source_errors: list[str] = []
+    ar6_land = regionmask.defined_regions.ar6.land
+    region_lookup = {abbr.upper(): i for i, abbr in enumerate(ar6_land.abbrevs)}
 
-    if not path.exists():
-        for region in regions:
-            add_failure(region["id"], "missing_file", "NetCDF file from manifest was not found")
-        return indicator_rows, validation_rows, interim_rows, period_tas_rows, member_forced_rows, grid_rows
+    for _, source_row in member_rows.iterrows():
+        variable = str(source_row.get("variable", "tas") or "tas").strip().lower()
+        path = resolve_manifest_path(str(source_row.get("path", "")).strip(), manifest_path)
 
-    try:
-        ds = xr.open_dataset(path)
-    except Exception as exc:  # noqa: BLE001
-        for region in regions:
-            add_failure(region["id"], "open_failed", str(exc))
-        return indicator_rows, validation_rows, interim_rows, period_tas_rows, member_forced_rows, grid_rows
-
-    try:
         if variable != "tas":
-            message = f"Manifest variable is '{variable}' but tas is required"
-            for region in regions:
-                add_failure(region["id"], "invalid_manifest_variable", message)
-            return indicator_rows, validation_rows, interim_rows, period_tas_rows, member_forced_rows, grid_rows
+            source_errors.append(f"{path.as_posix()}: invalid manifest variable '{variable}'")
+            continue
+        if not path.exists():
+            source_errors.append(f"{path.as_posix()}: file not found")
+            continue
 
-        if "tas" not in ds.data_vars:
-            available = ", ".join(sorted(str(v) for v in ds.data_vars))
-            message = f"tas not found in dataset. Available variables: {available}"
-            for region in regions:
-                add_failure(region["id"], "missing_tas", message)
-            return indicator_rows, validation_rows, interim_rows, period_tas_rows, member_forced_rows, grid_rows
+        try:
+            ds = xr.open_dataset(path)
+        except Exception as exc:  # noqa: BLE001
+            source_errors.append(f"{path.as_posix()}: failed to open ({exc})")
+            continue
 
-        data = ds["tas"].squeeze(drop=True)
-        if "time" not in data.dims:
-            for region in regions:
-                add_failure(region["id"], "missing_time", "tas data variable does not include a time dimension")
-            return indicator_rows, validation_rows, interim_rows, period_tas_rows, member_forced_rows, grid_rows
+        try:
+            if "tas" not in ds.data_vars:
+                available = ", ".join(sorted(str(v) for v in ds.data_vars))
+                source_errors.append(f"{path.as_posix()}: tas not found. Available variables: {available}")
+                ds.close()
+                continue
 
-        lat_name, lon_name = infer_lat_lon_names(ds)
-        ds = normalize_longitude(ds, lon_name)
-        data = ds["tas"].squeeze(drop=True)
+            lat_name, lon_name = infer_lat_lon_names(ds)
+            ds = normalize_longitude(ds, lon_name)
+            data = ds["tas"].squeeze(drop=True)
 
-        if lat_name not in data.dims or lon_name not in data.dims:
-            message = f"tas dims are {tuple(data.dims)}, expected to include {lat_name} and {lon_name}"
-            for region in regions:
-                add_failure(region["id"], "missing_spatial_dims", message)
-            return indicator_rows, validation_rows, interim_rows, period_tas_rows, member_forced_rows, grid_rows
+            if "time" not in data.dims:
+                source_errors.append(f"{path.as_posix()}: tas has no time dimension")
+                ds.close()
+                continue
 
-        jja = data.where(data["time"].dt.month.isin([6, 7, 8]), drop=True).groupby("time.year").mean("time")
+            if lat_name not in data.dims or lon_name not in data.dims:
+                source_errors.append(
+                    f"{path.as_posix()}: tas dims {tuple(data.dims)} missing expected {lat_name}/{lon_name}"
+                )
+                ds.close()
+                continue
 
-        ar6_land = regionmask.defined_regions.ar6.land
-        region_lookup = {abbr.upper(): i for i, abbr in enumerate(ar6_land.abbrevs)}
-        mask3d = ar6_land.mask_3D(ds[lon_name], ds[lat_name])
-        lat_weights = np.cos(np.deg2rad(ds[lat_name]))
+            jja = data.where(data["time"].dt.month.isin([6, 7, 8]), drop=True).groupby("time.year").mean("time")
+            mask3d = ar6_land.mask_3D(ds[lon_name], ds[lat_name])
+            lat_weights = np.cos(np.deg2rad(ds[lat_name]))
 
+            sources.append(
+                {
+                    "path": str(path.as_posix()),
+                    "dataset": ds,
+                    "jja": jja,
+                    "mask3d": mask3d,
+                    "lat_weights": lat_weights,
+                    "lat_name": lat_name,
+                    "lon_name": lon_name,
+                }
+            )
+        except Exception as exc:  # noqa: BLE001
+            source_errors.append(f"{path.as_posix()}: failed to process ({exc})")
+            ds.close()
+
+    if not sources:
+        message = "No valid files for this model/member"
+        if source_errors:
+            message = f"{message}. " + " | ".join(source_errors)
+        for region in regions:
+            add_failure(region["id"], "no_valid_file_for_member", message)
+        return indicator_rows, validation_rows, interim_rows, period_tas_rows, member_forced_rows, grid_rows
+
+    try:
         for region in regions:
             region_id = region["id"]
             ar6_id = region["ar6_id"]
@@ -381,21 +416,76 @@ def records_for_file(
                 add_failure(region_id, "unknown_ar6_region", f"Region '{ar6_id}' is not in regionmask AR6 land set")
                 continue
 
-            region_mask = mask3d.isel(region=region_lookup[ar6_id])
-            grid_rows.extend(extract_region_grid_cells(region_mask, ds, lat_name, lon_name, region_id))
+            annual_rows: list[dict[str, object]] = []
+            for source in sources:
+                source_path = str(source["path"])
+                source_ds = source["dataset"]
+                source_jja = source["jja"]
+                source_mask3d = source["mask3d"]
+                source_lat_weights = source["lat_weights"]
+                source_lat_name = str(source["lat_name"])
+                source_lon_name = str(source["lon_name"])
 
-            region_series = jja.where(region_mask).weighted(lat_weights).mean(dim=(lat_name, lon_name), skipna=True)
-            for year, yearly_value in region_series.to_series().dropna().items():
-                interim_rows.append(
-                    {
-                        "model": model,
-                        "member": member,
-                        "region": region_id,
-                        "year": int(year),
-                        "jja_mean_tas": float(yearly_value),
-                        "path": str(path.as_posix()),
-                    }
+                region_mask = source_mask3d.isel(region=region_lookup[ar6_id])
+
+                if region_id not in grid_regions_written:
+                    grid_rows.extend(
+                        extract_region_grid_cells(region_mask, source_ds, source_lat_name, source_lon_name, region_id)
+                    )
+                    grid_regions_written.add(region_id)
+
+                region_series = source_jja.where(region_mask).weighted(source_lat_weights).mean(
+                    dim=(source_lat_name, source_lon_name), skipna=True
                 )
+                for year, yearly_value in region_series.to_series().dropna().items():
+                    annual_rows.append(
+                        {
+                            "year": int(year),
+                            "jja_mean_tas": float(yearly_value),
+                            "path": source_path,
+                        }
+                    )
+
+            if annual_rows:
+                annual_df = pd.DataFrame(annual_rows)
+                annual_df = annual_df.sort_values(["year", "path"])
+                combined = annual_df.groupby("year", as_index=False).agg(
+                    jja_mean_tas=("jja_mean_tas", "mean"),
+                    path=("path", "first"),
+                    n_sources=("path", "nunique"),
+                )
+                overlap_years = combined.loc[combined["n_sources"] > 1, "year"].tolist()
+                if overlap_years:
+                    logging.warning(
+                        "Model/member %s/%s region %s has overlapping years across files; averaging years: %s",
+                        model,
+                        member,
+                        region_id,
+                        overlap_years,
+                    )
+
+                for _, combined_row in combined.iterrows():
+                    source_path = str(combined_row["path"])
+                    if int(combined_row["n_sources"]) > 1:
+                        source_path = "multiple_files"
+                    interim_rows.append(
+                        {
+                            "model": model,
+                            "member": member,
+                            "region": region_id,
+                            "year": int(combined_row["year"]),
+                            "jja_mean_tas": float(combined_row["jja_mean_tas"]),
+                            "path": source_path,
+                        }
+                    )
+
+                region_series = xr.DataArray(
+                    combined["jja_mean_tas"].to_numpy(),
+                    coords={"year": combined["year"].to_numpy()},
+                    dims=["year"],
+                )
+            else:
+                region_series = xr.DataArray(np.array([], dtype=float), coords={"year": np.array([], dtype=int)}, dims=["year"])
 
             period_cache: dict[str, tuple[float | None, int, int]] = {}
             for period_name, start, end in TAS_PERIODS:
@@ -414,7 +504,7 @@ def records_for_file(
                         "years_available": available,
                         "years_expected": expected,
                         "status": "ok" if mean_value is not None else "incomplete_period",
-                        "path": str(path.as_posix()),
+                        "path": member_path_summary,
                     }
                 )
 
@@ -441,7 +531,7 @@ def records_for_file(
                         "forced_response_k": forced_value,
                         "forced_response_c": forced_value,
                         "status": forced_status,
-                        "path": str(path.as_posix()),
+                        "path": member_path_summary,
                     }
                 )
 
@@ -479,7 +569,7 @@ def records_for_file(
                         "member": member,
                         "region": region_id,
                         "period": period_name,
-                        "path": str(path.as_posix()),
+                        "path": member_path_summary,
                         "status": status,
                         "baseline_years_available": baseline_available,
                         "baseline_years_expected": baseline_expected,
@@ -489,7 +579,10 @@ def records_for_file(
                     }
                 )
     finally:
-        ds.close()
+        for source in sources:
+            ds = source.get("dataset")
+            if isinstance(ds, xr.Dataset):
+                ds.close()
 
     return indicator_rows, validation_rows, interim_rows, period_tas_rows, member_forced_rows, grid_rows
 
@@ -577,7 +670,8 @@ def main() -> None:
     member_forced_rows: list[dict[str, object]] = []
 
     if not manifest.empty and regions:
-        for _, row in manifest.iterrows():
+        grid_regions_written: set[str] = set()
+        for (_, _), member_rows in manifest.groupby(["model", "member"], sort=True, dropna=False):
             (
                 file_indicator_rows,
                 file_validation_rows,
@@ -585,10 +679,11 @@ def main() -> None:
                 file_period_tas_rows,
                 file_member_forced_rows,
                 file_grid_rows,
-            ) = records_for_file(
-                row=row,
+            ) = records_for_member(
+                member_rows=member_rows,
                 manifest_path=manifest_path,
                 regions=regions,
+                grid_regions_written=grid_regions_written,
             )
             indicator_rows.extend(file_indicator_rows)
             validation_rows.extend(file_validation_rows)
