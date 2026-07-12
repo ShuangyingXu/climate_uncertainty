@@ -1,0 +1,6 @@
+model,scenario,variable,members_used,years_required,file_status
+ACCESS-ESM1-5,SSP370,tas,40,1995--2100,ok
+CanESM5,SSP370,tas,25,1995--2100,ok
+CESM2(CMIP6),SSP370,tas,50,1995--2100,ok
+E3SMv2,SSP370,tas,21,1995--2100,ok
+MPI-ESM1-2-LR,SSP370,tas,30,1995--2100,ok

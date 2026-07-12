@@ -1,25 +1,17 @@
-name: mmleav2-uncertainty
+name: climate_uncertainty
 channels:
   - conda-forge
 dependencies:
-  - python=3.12
-  - numpy
-  - pandas
+  - python=3.11
   - xarray
   - dask
   - netcdf4
-  - bottleneck
-  - pyyaml
-  - matplotlib
-  - seaborn
+  - h5netcdf
+  - pandas
+  - numpy
   - scipy
-  - jupyterlab
-  - ipykernel
-  - jupytext
-  - pyarrow
-  - pip
-  - pip:
-      - rioxarray
-      - regionmask
-      - tqdm
-      - typer
+  - matplotlib
+  - cartopy
+  - pyyaml
+  - tqdm
+  - pytest

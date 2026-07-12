@@ -1,6 +1,6 @@
-model,scenario,variable,member_selection,role,notes
-ACCESS-ESM1-5,SSP370,tas,all_available,main,Main MMLEAv2 large ensemble model
-CanESM5,SSP370,tas,all_available,main,Main MMLEAv2 large ensemble model
-CESM2,SSP370,tas,all_available,main,Main MMLEAv2 large ensemble model
-E3SMv2,SSP370,tas,all_available,main,Main MMLEAv2 large ensemble model
-MPI-ESM1-2-LR,SSP370,tas,all_available,main,Main MMLEAv2 large ensemble model
+model,scenario,members,analysis_weight,selection_note
+ACCESS-ESM1-5,SSP370,40,0.2,all available selected members
+CanESM5,SSP370,25,0.2,one p1 set with same remapping method
+CESM2(CMIP6),SSP370,50,0.2,original CMIP6 biomass-burning forcing members only
+E3SMv2,SSP370,21,0.2,all available selected members
+MPI-ESM1-2-LR,SSP370,30,0.2,all available selected members

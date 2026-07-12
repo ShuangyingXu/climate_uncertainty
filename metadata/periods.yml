@@ -1,0 +1,18 @@
+baseline:
+  P0:
+    label: '1995-2014'
+    start: 1995
+    end: 2014
+future:
+  P1:
+    label: '2021-2040'
+    start: 2021
+    end: 2040
+  P2:
+    label: '2041-2060'
+    start: 2041
+    end: 2060
+  P3:
+    label: '2081-2100'
+    start: 2081
+    end: 2100
