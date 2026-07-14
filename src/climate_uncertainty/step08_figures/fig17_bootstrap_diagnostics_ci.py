@@ -8,7 +8,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from climate_uncertainty.step08_figures.common import Step08Inputs
-from climate_uncertainty.step08_figures.figure_style import ensure_output_parent, region_period_label
+from climate_uncertainty.step08_figures.figure_style import (
+	ensure_output_parent,
+	region_period_label,
+	scaled_fontsize,
+)
 
 
 def generate(inputs: Step08Inputs, output_path: Path) -> Path:
@@ -53,7 +57,7 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 
 	fig.suptitle(
 		"Figure 17. Bootstrap Confidence Intervals for SNR and Threshold Probability",
-		fontsize=14,
+		fontsize=scaled_fontsize(14),
 	)
 	fig.tight_layout(rect=(0, 0, 1, 0.95))
 	fig.savefig(output_path, bbox_inches="tight")

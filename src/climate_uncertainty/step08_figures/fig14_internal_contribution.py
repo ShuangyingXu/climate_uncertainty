@@ -24,7 +24,7 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 	data = sort_region_period(inputs.regional_temporal_summary)
 	x = np.arange(len(PERIOD_ORDER))
 
-	fig, axis = plt.subplots(figsize=(10.8, 6.0))
+	fig, axis = plt.subplots(figsize=(10, 12))
 	for region in REGION_ORDER:
 		subset = (
 			data.loc[data["region"].astype(str) == region]
@@ -41,11 +41,11 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 		)
 
 	axis.set_xticks(x, [PERIOD_LABELS[p] for p in PERIOD_ORDER])
-	axis.set_ylabel("Internal contribution to total uncertainty (%)")
+	axis.set_ylabel("Internal contribution to total\nuncertainty (%)")
 	axis.set_title("Figure 14. Regional and Temporal Comparison of Internal Contribution")
 	handles, labels = axis.get_legend_handles_labels()
 	fig.legend(handles, labels, loc="lower center", ncol=max(1, len(labels)), frameon=True)
-	fig.tight_layout(rect=(0.0, 0.10, 1.0, 1.0))
+	fig.tight_layout(rect=(0.08, 0.14, 0.99, 0.95))
 	fig.savefig(output_path, bbox_inches="tight")
 	plt.close(fig)
 	return output_path

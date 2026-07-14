@@ -25,7 +25,7 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 
 	x = np.arange(len(REGION_ORDER))
 	width = 0.24
-	fig, axis = plt.subplots(figsize=(11.0, 6.2))
+	fig, axis = plt.subplots(figsize=(11.0, 8))
 
 	for idx, period in enumerate(PERIOD_ORDER):
 		series = (

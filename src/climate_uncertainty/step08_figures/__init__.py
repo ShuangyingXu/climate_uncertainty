@@ -8,6 +8,7 @@ from pathlib import Path
 from climate_uncertainty.step08_figures import (
 	fig01_region_map,
 	fig02_warming_timeseries,
+	fig02b_warming_annual_timeseries,
 	fig03_forced_response,
 	fig04_internal_variability,
 	fig05_model_uncertainty,
@@ -18,6 +19,7 @@ from climate_uncertainty.step08_figures import (
 	fig10_internal_snr,
 	fig11_threshold_probability,
 	fig12_internal_sd_comparison,
+	fig12b_model_sd_comparison,
 	fig13_total_sd_comparison,
 	fig14_internal_contribution,
 	fig15_snr_threshold_comparison,
@@ -64,6 +66,9 @@ def run_step08_figures(
 		fig02_warming_timeseries.generate(
 			inputs, main_dir / "fig02_regional_jja_warming_timeseries.png"
 		),
+		fig02b_warming_annual_timeseries.generate(
+			inputs, main_dir / "fig02b_regional_jja_warming_annual_timeseries.png"
+		),
 		fig03_forced_response.generate(inputs, main_dir / "fig03_model_forced_response.png"),
 		fig04_internal_variability.generate(
 			inputs, main_dir / "fig04_internal_variability.png"
@@ -86,14 +91,20 @@ def run_step08_figures(
 		fig12_internal_sd_comparison.generate(
 			inputs, main_dir / "fig12_regional_temporal_internal_sd.png"
 		),
+		fig12b_model_sd_comparison.generate(
+			inputs, main_dir / "fig12b_regional_temporal_model_sd.png"
+		),
 		fig13_total_sd_comparison.generate(
 			inputs, main_dir / "fig13_regional_temporal_total_sd.png"
 		),
 		fig14_internal_contribution.generate(
 			inputs, main_dir / "fig14_regional_temporal_internal_contribution.png"
 		),
-		fig15_snr_threshold_comparison.generate(
-			inputs, main_dir / "fig15_snr_threshold_probability_comparison.png"
+		fig15_snr_threshold_comparison.generate_15a(
+			inputs, main_dir / "fig15a_threshold_centered_snr_exceedance_probability.png"
+		),
+		fig15_snr_threshold_comparison.generate_15b(
+			inputs, main_dir / "fig15b_mid_century_warming_distribution_thresholds.png"
 		),
 		fig16_bootstrap_uncertainty_ci.generate(
 			inputs, appendix_dir / "fig16_bootstrap_ci_uncertainty_metrics.png"

@@ -38,6 +38,13 @@ PERIOD_COLORS: dict[str, str] = {
 	"P3": "#54a24b",
 }
 
+TEXT_SCALE: float = 1.5
+
+
+def scaled_fontsize(size: float) -> float:
+	"""Return a figure font size scaled for publication readability."""
+	return float(size) * TEXT_SCALE
+
 
 def apply_figure_style() -> None:
 	"""Apply consistent figure style for all Step 08 outputs."""
@@ -46,12 +53,14 @@ def apply_figure_style() -> None:
 		{
 			"figure.dpi": 140,
 			"savefig.dpi": 220,
-			"font.size": 10,
-			"axes.titlesize": 12,
-			"axes.labelsize": 10,
-			"legend.fontsize": 9,
-			"xtick.labelsize": 9,
-			"ytick.labelsize": 9,
+			"font.size": scaled_fontsize(10),
+			"axes.titlesize": scaled_fontsize(12),
+			"axes.labelsize": scaled_fontsize(10),
+			"figure.titlesize": scaled_fontsize(12),
+			"legend.fontsize": scaled_fontsize(9),
+			"legend.title_fontsize": scaled_fontsize(10),
+			"xtick.labelsize": scaled_fontsize(9),
+			"ytick.labelsize": scaled_fontsize(9),
 		}
 	)
 

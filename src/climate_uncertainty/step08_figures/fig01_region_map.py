@@ -1,4 +1,4 @@
-"""Figure 01: Study region map (NEU/WCE/MED)."""
+"""Figure 01: Study region map (NEU/WCE/MED/EEU)."""
 
 from __future__ import annotations
 
@@ -259,13 +259,13 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 	fig.legend(
 		handles=legend_handles,
 		title="AR6 region",
-		loc="lower center",
-		bbox_to_anchor=(0.5, 0.02),
-		ncol=max(1, len(legend_handles)),
+		loc="center left",
+		bbox_to_anchor=(0.84, 0.5),
+		ncol=1,
 		frameon=True,
 	)
 
-	fig.tight_layout(rect=(0.0, 0.10, 1.0, 1.0))
+	fig.tight_layout(rect=(0.0, 0.0, 0.82, 1.0))
 	fig.savefig(output_path, bbox_inches="tight")
 	plt.close(fig)
 	return output_path

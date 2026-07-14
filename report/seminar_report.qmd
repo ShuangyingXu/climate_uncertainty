@@ -205,7 +205,9 @@ Full-vs-balanced comparison for total SD and total SNR:
 
 ![Figure 14. Regional-temporal internal contribution](../figures/main/fig14_regional_temporal_internal_contribution.png)
 
-![Figure 15. Total SNR and threshold-probability comparison](../figures/main/fig15_snr_threshold_probability_comparison.png)
+![Figure 15a. Threshold-centered signal-to-noise ratio and exceedance probability](../figures/main/fig15a_threshold_centered_snr_exceedance_probability.png)
+
+![Figure 15b. Mid-century regional warming distributions relative to 2°C and 3°C thresholds](../figures/main/fig15b_mid_century_warming_distribution_thresholds.png)
 
 ![Figure 16. Bootstrap CI for uncertainty metrics](../figures/appendix/fig16_bootstrap_ci_uncertainty_metrics.png)
 

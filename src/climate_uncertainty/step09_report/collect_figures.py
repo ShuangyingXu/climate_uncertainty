@@ -20,7 +20,8 @@ MAIN_FIGURE_FILENAMES: tuple[str, ...] = (
 	"fig12_regional_temporal_internal_sd.png",
 	"fig13_regional_temporal_total_sd.png",
 	"fig14_regional_temporal_internal_contribution.png",
-	"fig15_snr_threshold_probability_comparison.png",
+	"fig15a_threshold_centered_snr_exceedance_probability.png",
+	"fig15b_mid_century_warming_distribution_thresholds.png",
 )
 
 APPENDIX_FIGURE_FILENAMES: tuple[str, ...] = (

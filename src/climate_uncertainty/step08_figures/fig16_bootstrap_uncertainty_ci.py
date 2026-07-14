@@ -8,7 +8,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from climate_uncertainty.step08_figures.common import Step08Inputs
-from climate_uncertainty.step08_figures.figure_style import ensure_output_parent, region_period_label
+from climate_uncertainty.step08_figures.figure_style import (
+	ensure_output_parent,
+	region_period_label,
+	scaled_fontsize,
+)
 
 
 def generate(inputs: Step08Inputs, output_path: Path) -> Path:
@@ -51,7 +55,10 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 		axis.set_xticks(x, labels, rotation=65, ha="right")
 		axis.grid(True, linestyle=":", alpha=0.45)
 
-	fig.suptitle("Figure 16. Bootstrap Confidence Intervals for Uncertainty Metrics", fontsize=14)
+	fig.suptitle(
+		"Figure 16. Bootstrap Confidence Intervals for Uncertainty Metrics",
+		fontsize=scaled_fontsize(14),
+	)
 	fig.tight_layout(rect=(0, 0, 1, 0.95))
 	fig.savefig(output_path, bbox_inches="tight")
 	plt.close(fig)

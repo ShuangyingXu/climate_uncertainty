@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import numpy as np
 
 from climate_uncertainty.step08_figures.common import Step08Inputs
 from climate_uncertainty.step08_figures.figure_style import (
@@ -13,12 +14,13 @@ from climate_uncertainty.step08_figures.figure_style import (
     PERIOD_ORDER,
     REGION_ORDER,
     ensure_output_parent,
+    scaled_fontsize,
     sort_region_period,
 )
 
 
-def generate(inputs: Step08Inputs, output_path: Path) -> Path:
-    """Plot relationship between total SNR and exceedance probabilities."""
+def generate_15a(inputs: Step08Inputs, output_path: Path) -> Path:
+    """Figure 15a: relationship between total SNR and exceedance probabilities."""
     ensure_output_parent(output_path)
     data = sort_region_period(inputs.regional_temporal_summary)
 
@@ -156,7 +158,7 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 
     fig.suptitle(
         "Figure 15. Total SNR and Threshold Probability Comparison",
-        fontsize=14,
+        fontsize=scaled_fontsize(14),
     )
 
     fig.tight_layout(rect=(0, 0.18, 1, 0.94))
@@ -169,3 +171,48 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
     plt.close(fig)
 
     return output_path
+
+
+def generate_15b(inputs: Step08Inputs, output_path: Path) -> Path:
+    """Figure 15b: mid-century warming distributions relative to 2C and 3C thresholds."""
+    ensure_output_parent(output_path)
+    data = inputs.period_mean_regional_warming.copy()
+    data = data.loc[data["period_id"].astype(str) == "P2"].copy()
+
+    fig, axes = plt.subplots(1, len(REGION_ORDER), figsize=(15.4, 5.8), sharey=True)
+    axes = np.atleast_1d(axes)
+
+    for axis, region in zip(axes, REGION_ORDER):
+        subset = data.loc[data["region"].astype(str) == region, "period_mean_jja_warming"]
+        axis.hist(
+            subset,
+            bins=18,
+            color=PERIOD_COLORS["P2"],
+            alpha=0.75,
+            edgecolor="#0f172a",
+            linewidth=0.5,
+        )
+        axis.axvline(2.0, color="#b91c1c", linestyle="--", linewidth=1.6, label="2°C threshold")
+        axis.axvline(3.0, color="#7f1d1d", linestyle=":", linewidth=1.8, label="3°C threshold")
+        axis.set_title(f"{region} ({inputs.region_names[region]})")
+        axis.set_xlabel("Regional JJA warming (°C)")
+        axis.grid(True, linestyle=":", alpha=0.45)
+
+    axes[0].set_ylabel("Member count")
+
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=2, frameon=True)
+    fig.suptitle(
+        "Figure 15b. Mid-Century Regional Warming Distributions Relative to 2°C and 3°C Thresholds",
+        fontsize=scaled_fontsize(14),
+    )
+    fig.tight_layout(rect=(0, 0.10, 1, 0.94))
+    fig.savefig(output_path, bbox_inches="tight")
+    plt.close(fig)
+
+    return output_path
+
+
+def generate(inputs: Step08Inputs, output_path: Path) -> Path:
+    """Backward-compatible alias for Figure 15a generation."""
+    return generate_15a(inputs, output_path)

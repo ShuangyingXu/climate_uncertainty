@@ -13,6 +13,7 @@ from climate_uncertainty.step08_figures.figure_style import (
 	PERIOD_ORDER,
 	REGION_ORDER,
 	ensure_output_parent,
+	scaled_fontsize,
 	sort_region_period,
 )
 
@@ -43,7 +44,7 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 
 	handles, labels = axes[0].get_legend_handles_labels()
 	fig.legend(handles, labels, loc="lower center", ncol=2, frameon=True)
-	fig.suptitle("Figure 6. Stacked Uncertainty Contribution Rates", fontsize=14)
+	fig.suptitle("Figure 6. Stacked Uncertainty Contribution Rates", fontsize=scaled_fontsize(14))
 	fig.tight_layout(rect=(0, 0.08, 1, 0.94))
 	fig.savefig(output_path, bbox_inches="tight")
 	plt.close(fig)

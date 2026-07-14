@@ -26,6 +26,7 @@ class Step08Inputs:
     contribution_percent: pd.DataFrame
     model_forced_response: pd.DataFrame
     period_mean_regional_warming: pd.DataFrame
+    annual_regional_anomalies: pd.DataFrame
     prediction_ranges: pd.DataFrame
     signal_to_noise_ratios: pd.DataFrame
     threshold_exceedance_probabilities: pd.DataFrame
@@ -45,6 +46,8 @@ REQUIRED_REGION_PERIOD_COLUMNS: tuple[str, ...] = (
 EXPECTED_REGION_PERIOD_ROWS = len(REGION_ORDER) * len(PERIOD_ORDER)
 EXPECTED_BASELINE_PERIOD = "1995-2014"
 EXPECTED_THRESHOLDS: tuple[float, ...] = (2.0, 3.0)
+EXPECTED_YEAR_MIN = 1995
+EXPECTED_YEAR_MAX = 2100
 
 
 def _read_csv(path: Path, table_name: str, required_columns: tuple[str, ...]) -> pd.DataFrame:
@@ -260,6 +263,18 @@ def load_step08_inputs(project_root: Path) -> Step08Inputs:
             "period_mean_jja_warming",
         ),
     )
+    annual_regional_anomalies = _read_csv(
+        root / "data" / "processed" / "annual_regional_jja_anomalies.csv",
+        "data/processed/annual_regional_jja_anomalies.csv",
+        (
+            "model",
+            "member",
+            "year",
+            "region",
+            "baseline_period",
+            "jja_temperature_anomaly",
+        ),
+    )
     prediction_ranges = _read_csv(
         root / "tables" / "diagnostics" / "prediction_ranges.csv",
         "tables/diagnostics/prediction_ranges.csv",
@@ -368,6 +383,78 @@ def load_step08_inputs(project_root: Path) -> Step08Inputs:
             "period_mean_jja_warming values."
         )
 
+    annual_regions = set(annual_regional_anomalies["region"].astype(str).unique().tolist())
+    expected_regions = set(REGION_ORDER)
+    if annual_regions != expected_regions:
+        raise ValueError(
+            "annual_regional_jja_anomalies region coverage mismatch. "
+            f"Missing={sorted(expected_regions - annual_regions)}, "
+            f"Extra={sorted(annual_regions - expected_regions)}"
+        )
+
+    annual_models = set(annual_regional_anomalies["model"].astype(str).unique().tolist())
+    expected_models = set(MODEL_ORDER)
+    if annual_models != expected_models:
+        raise ValueError(
+            "annual_regional_jja_anomalies model coverage mismatch. "
+            f"Missing={sorted(expected_models - annual_models)}, "
+            f"Extra={sorted(annual_models - expected_models)}"
+        )
+
+    annual_baseline = set(
+        annual_regional_anomalies["baseline_period"].astype(str).unique().tolist()
+    )
+    if annual_baseline != {EXPECTED_BASELINE_PERIOD}:
+        raise ValueError(
+            "annual_regional_jja_anomalies baseline_period mismatch. "
+            f"Expected={[EXPECTED_BASELINE_PERIOD]}, Observed={sorted(annual_baseline)}"
+        )
+
+    annual_years = pd.to_numeric(annual_regional_anomalies["year"], errors="coerce")
+    if annual_years.isna().any():
+        raise ValueError(
+            "annual_regional_jja_anomalies contains non-numeric year values."
+        )
+
+    observed_year_min = int(annual_years.min())
+    observed_year_max = int(annual_years.max())
+    if observed_year_min != EXPECTED_YEAR_MIN or observed_year_max != EXPECTED_YEAR_MAX:
+        raise ValueError(
+            "annual_regional_jja_anomalies year-range mismatch. "
+            f"Expected=[{EXPECTED_YEAR_MIN}, {EXPECTED_YEAR_MAX}], "
+            f"Observed=[{observed_year_min}, {observed_year_max}]"
+        )
+
+    anomaly_values = pd.to_numeric(
+        annual_regional_anomalies["jja_temperature_anomaly"], errors="coerce"
+    )
+    if anomaly_values.isna().any():
+        raise ValueError(
+            "annual_regional_jja_anomalies contains non-numeric "
+            "jja_temperature_anomaly values."
+        )
+
+    if annual_regional_anomalies.duplicated(subset=["model", "member", "region", "year"]).any():
+        raise ValueError(
+            "annual_regional_jja_anomalies contains duplicate model/member/region/year rows."
+        )
+
+    expected_year_count = EXPECTED_YEAR_MAX - EXPECTED_YEAR_MIN + 1
+    annual_coverage = (
+        annual_regional_anomalies.groupby(["model", "member", "region"], as_index=False)["year"]
+        .agg(min_year="min", max_year="max", n_years="nunique")
+    )
+    annual_bad = annual_coverage.loc[
+        (annual_coverage["min_year"] != EXPECTED_YEAR_MIN)
+        | (annual_coverage["max_year"] != EXPECTED_YEAR_MAX)
+        | (annual_coverage["n_years"] != expected_year_count)
+    ]
+    if not annual_bad.empty:
+        raise ValueError(
+            "annual_regional_jja_anomalies has missing years for model/member/region rows. "
+            f"Examples: {annual_bad.head(10).to_dict('records')}"
+        )
+
     threshold_values = set(
         threshold_exceedance_probabilities["threshold_c"].astype(float).unique().tolist()
     )
@@ -395,6 +482,7 @@ def load_step08_inputs(project_root: Path) -> Step08Inputs:
         contribution_percent=contribution_percent,
         model_forced_response=model_forced_response,
         period_mean_regional_warming=period_mean_regional_warming,
+        annual_regional_anomalies=annual_regional_anomalies,
         prediction_ranges=prediction_ranges,
         signal_to_noise_ratios=signal_to_noise_ratios,
         threshold_exceedance_probabilities=threshold_exceedance_probabilities,

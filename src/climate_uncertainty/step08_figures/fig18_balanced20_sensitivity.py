@@ -8,7 +8,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from climate_uncertainty.step08_figures.common import Step08Inputs
-from climate_uncertainty.step08_figures.figure_style import REGION_COLORS, REGION_ORDER, ensure_output_parent
+from climate_uncertainty.step08_figures.figure_style import (
+	REGION_COLORS,
+	REGION_ORDER,
+	ensure_output_parent,
+	scaled_fontsize,
+)
 
 
 def _scatter_one_to_one(
@@ -92,7 +97,7 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 
 	handles, labels = axes[0].get_legend_handles_labels()
 	fig.legend(handles, labels, loc="lower center", ncol=4, frameon=True, title="Region")
-	fig.suptitle("Figure 18. Balanced 20-Member Sensitivity Analysis", fontsize=14)
+	fig.suptitle("Figure 18. Balanced 20-Member Sensitivity Analysis", fontsize=scaled_fontsize(14))
 	fig.tight_layout(rect=(0, 0.06, 1, 0.95))
 	fig.savefig(output_path, bbox_inches="tight")
 	plt.close(fig)

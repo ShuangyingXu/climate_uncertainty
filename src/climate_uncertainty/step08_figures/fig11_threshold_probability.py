@@ -13,6 +13,7 @@ from climate_uncertainty.step08_figures.figure_style import (
 	PERIOD_ORDER,
 	REGION_ORDER,
 	ensure_output_parent,
+	scaled_fontsize,
 )
 
 
@@ -40,9 +41,7 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 		mesh = axis.imshow(pivot.values, cmap="PuBuGn", aspect="auto", vmin=0.0, vmax=100.0)
 		axis.set_title(f"P(ΔT > {int(threshold)}°C)")
 		axis.set_xticks(np.arange(len(PERIOD_ORDER)), [PERIOD_LABELS[p] for p in PERIOD_ORDER])
-		axis.set_yticks(
-			np.arange(len(REGION_ORDER)), [f"{r} ({inputs.region_names[r]})" for r in REGION_ORDER]
-		)
+		axis.set_yticks(np.arange(len(REGION_ORDER)), REGION_ORDER)
 
 		for i in range(len(REGION_ORDER)):
 			for j in range(len(PERIOD_ORDER)):
@@ -53,14 +52,18 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 					ha="center",
 					va="center",
 					color="#111827",
-					fontsize=9,
+					fontsize=scaled_fontsize(9),
 				)
 
-	fig.subplots_adjust(left=0.08, right=0.88, bottom=0.1, top=0.88, wspace=0.08)
+	fig.subplots_adjust(left=0.08, right=0.88, bottom=0.1, top=0.84, wspace=0.2)
 	cax = fig.add_axes([0.90, 0.18, 0.02, 0.62])
 	colorbar = fig.colorbar(mesh, cax=cax)
 	colorbar.set_label("Exceedance probability (%)")
-	fig.suptitle("Figure 11. Threshold Exceedance Probability", fontsize=14)
+	fig.suptitle(
+		"Figure 11. Threshold Exceedance Probability",
+		fontsize=scaled_fontsize(14),
+		y=0.98,
+	)
 	fig.savefig(output_path, bbox_inches="tight")
 	plt.close(fig)
 	return output_path

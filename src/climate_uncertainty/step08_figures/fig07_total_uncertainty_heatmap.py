@@ -13,6 +13,7 @@ from climate_uncertainty.step08_figures.figure_style import (
 	PERIOD_ORDER,
 	REGION_ORDER,
 	ensure_output_parent,
+	scaled_fontsize,
 )
 
 
@@ -28,21 +29,30 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 		.reindex(index=REGION_ORDER, columns=PERIOD_ORDER)
 	)
 
-	fig, axis = plt.subplots(figsize=(8.2, 5.6))
+	fig, axis = plt.subplots(figsize=(8, 5.6))
 	mesh = axis.imshow(pivot.values, cmap="YlOrRd", aspect="auto")
 
 	axis.set_xticks(np.arange(len(PERIOD_ORDER)), [PERIOD_LABELS[p] for p in PERIOD_ORDER])
-	axis.set_yticks(np.arange(len(REGION_ORDER)), [f"{r} ({inputs.region_names[r]})" for r in REGION_ORDER])
+	axis.set_yticks(np.arange(len(REGION_ORDER)), REGION_ORDER)
 
 	for i in range(len(REGION_ORDER)):
 		for j in range(len(PERIOD_ORDER)):
 			value = pivot.iloc[i, j]
-			axis.text(j, i, f"{value:.2f}", ha="center", va="center", color="#111827", fontsize=9)
+			axis.text(
+				j,
+				i,
+				f"{value:.2f}",
+				ha="center",
+				va="center",
+				color="#111827",
+				fontsize=scaled_fontsize(9),
+			)
 
 	cbar = fig.colorbar(mesh, ax=axis)
 	cbar.set_label("Total uncertainty SD (°C)")
-	axis.set_title("Figure 7. Total Uncertainty Heatmap")
-	fig.tight_layout()
+	axis.set_title("Total uncertainty SD by region and period", pad=10)
+	fig.suptitle("Figure 7. Total Uncertainty Heatmap", y=0.99)
+	fig.tight_layout(rect=(0, 0, 1, 0.93))
 	fig.savefig(output_path, bbox_inches="tight")
 	plt.close(fig)
 	return output_path
