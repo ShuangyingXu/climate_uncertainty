@@ -1,2 +1,0 @@
-https://osdf-director.osg-htc.org/ncar/gdex/d651039/mpi_lens_cmip6/Amon/tas/tas_Amon_MPI-ESM1-2-LR_historical_r15i1p1f1_g025_185001-201412.nc	<urlopen error [Errno 11001] getaddrinfo failed>
-https://osdf-director.osg-htc.org/ncar/gdex/d651039/mpi_lens_cmip6/Amon/tas/tas_Amon_MPI-ESM1-2-LR_historical_r16i1p1f1_g025_185001-201412.nc	<urlopen error [Errno 11001] getaddrinfo failed>
