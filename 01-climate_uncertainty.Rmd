@@ -1,0 +1,189 @@
+---
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r message=FALSE, warning=FALSE, include=FALSE}
+library(bookdown)
+library(svglite)
+library(kableExtra)
+```
+
+# Melting Perspectives on Uncertainty in Climate {#unc}
+
+*Author: Shuangying Xu*
+
+*Supervisor: Henri Funk*
+
+*Degree: Bachelor*
+
+## Abstract
+
+
+## 1.1 Introduction
+Uncertainty is a central feature of climate projections and can arise from different sources, providing multiple perspectives on how future climate should be interpreted [@HawkinsSutton2009]. Understanding these different dimensions of uncertainty is important because projected climate change cannot be fully described by a single expected value. This seminar work examines these issues in the context of projected regional summer temperature change.
+
+### 1.1.1 Background and Motivation: Uncertainty in Regional Climate Projections
+At regional scales, climate projections are better understood as a range of possible outcomes than as a single estimate of future change. Different simulations can follow different climate trajectories, while different climate models can also produce different responses to external forcing. Ensemble projections therefore provide information not only about the expected climate response, but also about the spread around that response [@TebaldiKnutti2007; @HawkinsSutton2009].
+
+This spread is particularly relevant for regional climate change. The importance of different sources of uncertainty depends on the region, projection horizon, and spatial and temporal averaging scale [@HawkinsSutton2009]. Natural climate variability is generally more visible at regional and shorter time scales and may temporarily strengthen or weaken the underlying climate-change signal [@DeserEtAl2020; @GruberFunkEtAl2026]. As a result, similar levels of expected warming can be associated with different degrees of uncertainty across regions.
+
+Regional summer temperature is especially relevant for climate-impact assessment. In Europe, increasing temperature and extreme heat are associated with risks to human health, agricultural production, ecosystems, infrastructure, and energy demand, while the severity of these impacts differs across regions [@IPCC2022Europe]. Regional June--July--August (JJA) temperature therefore provides a useful indicator for examining both the magnitude of future warming and the uncertainty surrounding it.
+
+A multi-model mean alone cannot fully describe these different perspectives on a projection. It does not show the variation among simulations, the disagreement among model responses, or the overall width of the projected warming distribution. It also provides limited information about whether the warming signal is large relative to the spread or whether a specified warming threshold is likely to be exceeded. A distribution-based interpretation can complement the mean with measures of spread, plausible ranges, signal-to-noise relationships, and threshold-related probabilities.
+
+These considerations motivate examining regional warming from several connected perspectives: how large the projected change is, how uncertain it is, where that uncertainty comes from, and how the resulting distribution can be interpreted. To address these questions consistently, the next section introduces the statistical concepts of uncertainty and connects them to the structure of climate-model ensembles.
+
+### 1.1.2 Conceptual and Literature Framework
+The sources of projection uncertainty can be viewed through both statistical and climate-specific perspectives [@GruberEtAl2025; @HawkinsSutton2009]. These perspectives are related, but their correspondence is interpretive rather than exact, especially when applied to complex climate-model ensembles. This section develops that connection and uses it to organize the large-ensemble, fixed-scenario, and distribution-based framework adopted in the analysis.
+
+#### Statistical Concepts of Uncertainty
+A common statistical distinction is between aleatoric and epistemic uncertainty. Aleatoric uncertainty refers to stochastic variation that remains under a given information set. In probabilistic terms, it can be represented by the conditional distribution of an outcome \(Y\) given available information \(X=x\), with its magnitude often summarized by the conditional variance,
+
+\[
+\operatorname{Var}(Y \mid X=x).
+\]
+
+If this conditional distribution is not concentrated at a single value, the outcome cannot be predicted exactly even when the underlying relationship is known [@GruberEtAl2025].
+
+Epistemic uncertainty, in contrast, arises from incomplete knowledge about the process being represented. It may reflect an imperfect model structure, missing information, omitted processes, or simplifying assumptions, and may therefore be reduced as knowledge, observations, or models improve [@GruberEtAl2025]. The distinction between aleatoric and epistemic uncertainty is nevertheless not absolute. What appears to be irreducible variation under one set of available information may become explainable when additional information is introduced. Their classification therefore depends on the model, the data, and the information considered.
+
+This distinction is useful for organizing different perspectives on uncertainty, but it should not be interpreted as implying that all sources can always be separated cleanly or combined through a simple additive decomposition [@GruberEtAl2025]. Depending on the analytical purpose, uncertainty can be described through probability distributions and summarized using quantities such as variance, standard deviation, prediction ranges, and probabilities. Relative measures, such as signal-to-noise ratios, can further describe the magnitude of a signal compared with its uncertainty. The following section relates these general statistical concepts to the uncertainty sources encountered in climate projections.
+
+#### Climate-Specific Uncertainty and Its Statistical Interpretation
+Climate projections are commonly affected by three broad sources of uncertainty: internal variability, model uncertainty, and scenario uncertainty [@HawkinsSutton2009]. These sources arise from different parts of the climate-projection process and can be related, with some qualifications, to the statistical concepts introduced above.
+
+Internal variability refers to fluctuations generated by the inherently chaotic dynamics of the climate system. Under the same model structure and external forcing, small differences in initial conditions can lead to different climate trajectories. In a single-model initial-condition large ensemble, the resulting spread among ensemble members therefore provides information about variability that remains even when the model and forcing are fixed [@GruberFunkEtAl2026]. In this conditional sense, internal variability has an **aleatoric-like** interpretation: it represents stochastic variation within the modeled climate system. This interpretation is not exact, however, because it depends on how well the climate model represents the underlying stochastic dynamics of the real climate system [@GruberFunkEtAl2026].
+
+Model uncertainty describes differences in the simulated forced response across climate models exposed to comparable external forcing [@HawkinsSutton2009]. Such differences may arise from model structure, parameterizations, representations of physical processes, and climate feedbacks. From a statistical perspective, this source has an **epistemic-like** interpretation because it reflects incomplete knowledge about how the climate system should be represented [@GruberEtAl2025]. In a multi-model ensemble, disagreement among model responses can therefore be used as an empirical measure of model uncertainty. However, the spread among a finite set of climate models should not be interpreted as representing the full epistemic uncertainty of the real climate system.
+
+Scenario uncertainty forms a third source of projection uncertainty. It arises because future greenhouse-gas emissions, land use, and other external drivers are not known in advance, so different forcing pathways can lead to different climate responses [@HawkinsSutton2009]. Unlike internal variability, scenario uncertainty does not describe random variation among realizations of the same modeled system. It is more appropriately interpreted as uncertainty conditional on alternative future pathways. Because the present analysis considers one forcing scenario, scenario uncertainty is not estimated directly and the subsequent decomposition focuses on internal variability and model uncertainty.
+
+The relationship between statistical and climate-specific uncertainty can therefore be summarized as follows:
+
+| Climate uncertainty source | Statistical interpretation | Role in this study |
+|---|---|---|
+| Internal variability | Aleatoric-like variability | Represented by within-model member variation |
+| Model uncertainty | Epistemic-like model disagreement | Represented by differences among model responses |
+| Scenario uncertainty | Conditional pathway uncertainty | Held fixed in the analysis |
+
+These correspondences are useful for organizing the analysis, but they should not be treated as strict identities. In particular, whether a source is regarded as aleatoric or epistemic depends on the model, available information, and conditioning assumptions [@GruberEtAl2025]. The next section shows how the hierarchical structure of multi-model large ensembles makes it possible to distinguish within-model and between-model variation in practice.
+
+####  Hierarchical Large-Ensemble Framework
+The structure of a multi-model large ensemble provides a natural way to distinguish within-model from between-model variation. For regional summer warming, this structure can be represented conceptually as
+
+\begin{equation}
+Y_{m,r,R,P}
+=
+\mu_{R,P}
++
+a_{m,R,P}
++
+\varepsilon_{m,r,R,P},
+(\#eq:hierarchical-framework)
+\end{equation}
+
+where \(Y_{m,r,R,P}\) denotes regional JJA mean warming for model \(m\), ensemble member \(r\), region \(R\), and future period \(P\). The term \(\mu_{R,P}\) represents the multi-model mean forced response, \(a_{m,R,P}\) represents the model-specific deviation from this mean, and \(\varepsilon_{m,r,R,P}\) represents the member-specific deviation associated with internal variability. Equation \@ref(eq:hierarchical-framework) therefore separates variation across models from variation among members of the same model.
+
+Within a single-model initial-condition large ensemble, members share the same model formulation and external forcing but begin from slightly different initial conditions. Their trajectories diverge because of the chaotic dynamics of the climate system, so member-to-member variation can be used to characterize internal variability [@GruberFunkEtAl2026; @DeserEtAl2020]. Averaging across many members reduces the influence of these individual fluctuations, allowing the ensemble mean to be interpreted as an estimate of that model's forced response. Because the ensemble is finite, this mean should be regarded as an estimate rather than as the exact forced response.
+
+Extending this structure across several climate models adds a second level of variation. Differences among model-specific ensemble means reflect differences in simulated forced responses, while variation around each model mean represents internal variability. Multiple large ensembles therefore allow these two sources to be separated more clearly than collections of single realizations, in which an individual model trajectory may combine a forced response with internal fluctuations [@LehnerEtAl2020].
+
+A further consideration is that climate-model ensembles may contain different numbers of members. If all members were pooled with equal weight, models with larger ensembles would have greater influence on multi-model quantities. The analysis therefore first summarizes information within each model and then combines models using equal model weights. This weighting ensures equal influence across models; it does not imply that the models are equally accurate. The detailed estimators for the forced responses and uncertainty components are introduced in Section 3.
+
+#### Fixed-Scenario and Distributional Interpretation
+
+### 1.1.3 Study Aim and Research Questions
+
+#### Study Aim
+
+#### Study Scope
+
+#### Research Questions
+
+#### Analytical Approach
+
+## 2. Data and Study Design
+
+### 2.1 MMLEAv2 Dataset and Climate Variable
+
+### 2.2 Model and Ensemble-Member Selection
+
+### 2.3 Study Regions and Time Periods
+
+### 2.4 Fixed-Scenario Design and Equal Model Weighting
+
+## 3. Methods
+
+### 3.1 Analytical Framework and Statistical Targets
+
+### 3.2 Construction of the Regional Summer Warming Indicator
+
+#### 3.2.1 JJA and Spatial Aggregation
+
+#### 3.2.2 Baseline Anomalies and Period Means
+
+### 3.3 Estimation of Forced Responses and Uncertainty Components
+
+#### 3.3.1 Model-Specific and Multi-Model Forced Responses
+
+#### 3.3.2 Within-Model and Between-Model Variance
+
+#### 3.3.3 Total Uncertainty and Contribution Rates
+
+### 3.4 Distribution-Based Interpretation of Projection Uncertainty
+
+#### 3.4.1 Equal-Model-Weighted Prediction Ranges
+
+#### 3.4.2 Signal-to-Noise Ratios
+
+#### 3.4.3 Threshold Exceedance Probabilities
+
+### 3.5 Robustness and Sensitivity Assessment
+
+#### 3.5.1 Hierarchical Bootstrap
+
+#### 3.5.2 Balanced-Member Sensitivity Analysis
+
+## 4. Results
+
+### 4.1 Projected Warming and Divergence among Model Responses
+
+### 4.2 Changing Structure of Projection Uncertainty
+
+### 4.3 Consequences of Uncertainty for Projection Interpretation
+
+#### 4.3.1 Widening Projection Ranges and Regional Contrasts
+
+#### 4.3.2 Signal Emergence and Total Signal Clarity
+
+#### 4.3.3 Distributional Spread and Threshold Risk
+
+### 4.4 Robustness of the Main Findings
+
+## 5. Discussion
+
+### 5.1 Temporal Averaging and the Dominance of Model Uncertainty
+
+### 5.2 Signal Emergence, Model Disagreement, and Risk Interpretation
+
+### 5.3 Relation to Previous Work and Overall Interpretation
+
+## 6. Conclusion
+
+## References
+
+## Appendices
+
+### A. Additional Formula Details
+
+### B. Model and Member Selection
+
+### C. Complete Result Tables
+
+### D. Supplementary Figures
+
+### E. Bootstrap Diagnostics
+
+### F. Balanced-Member Sensitivity Results

@@ -7,7 +7,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from climate_uncertainty.step08_figures.common import Step08Inputs
+from climate_uncertainty.step08_figures.common import Step08Inputs, save_figure_without_titles
 from climate_uncertainty.step08_figures.figure_style import (
     PERIOD_COLORS,
     PERIOD_LABELS,
@@ -66,14 +66,17 @@ def generate_15a(inputs: Step08Inputs, output_path: Path) -> Path:
                 )
 
         axis.set_title(title)
-        axis.set_xlabel("Total SNR (unitless)")
+        axis.set_xlabel("Total SNR (unitless)", fontsize=scaled_fontsize(9))
         axis.grid(
             True,
             linestyle=":",
             alpha=0.5,
         )
 
-    axes[0].set_ylabel("Threshold exceedance probability (%)")
+    axes[0].set_ylabel(
+        "Threshold exceedance probability (%)",
+        fontsize=scaled_fontsize(9),
+    )
 
     period_legend_handles = []
 
@@ -163,7 +166,7 @@ def generate_15a(inputs: Step08Inputs, output_path: Path) -> Path:
 
     fig.tight_layout(rect=(0, 0.18, 1, 0.94))
 
-    fig.savefig(
+    save_figure_without_titles(fig, 
         output_path,
         bbox_inches="tight",
     )
@@ -207,7 +210,7 @@ def generate_15b(inputs: Step08Inputs, output_path: Path) -> Path:
         fontsize=scaled_fontsize(14),
     )
     fig.tight_layout(rect=(0, 0.10, 1, 0.94))
-    fig.savefig(output_path, bbox_inches="tight")
+    save_figure_without_titles(fig, output_path, bbox_inches="tight")
     plt.close(fig)
 
     return output_path

@@ -89,3 +89,4 @@ def sort_region_period(frame: pd.DataFrame) -> pd.DataFrame:
 def region_period_label(frame: pd.DataFrame) -> pd.Series:
 	"""Build compact labels for region-period points."""
 	return frame["region"].astype(str) + "-" + frame["period_id"].astype(str)
+

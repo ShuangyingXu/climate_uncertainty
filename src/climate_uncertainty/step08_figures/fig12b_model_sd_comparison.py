@@ -7,7 +7,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from climate_uncertainty.step08_figures.common import Step08Inputs
+from climate_uncertainty.step08_figures.common import Step08Inputs, save_figure_without_titles
 from climate_uncertainty.step08_figures.figure_style import (
 	PERIOD_LABELS,
 	PERIOD_ORDER,
@@ -46,6 +46,7 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 	handles, labels = axis.get_legend_handles_labels()
 	fig.legend(handles, labels, loc="lower center", ncol=max(1, len(labels)), frameon=True)
 	fig.tight_layout(rect=(0.0, 0.10, 1.0, 1.0))
-	fig.savefig(output_path, bbox_inches="tight")
+	save_figure_without_titles(fig, output_path, bbox_inches="tight")
 	plt.close(fig)
 	return output_path
+

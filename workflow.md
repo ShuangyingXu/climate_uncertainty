@@ -246,7 +246,7 @@ The report includes a region-definition table and a study-region map.
 | Output | Content | File name |
 |---|---|---|
 | Region definition table | Region codes, names, and interpretation roles | `region_definition_table.csv` |
-| Study region map | NEU, WCE, and MED | `fig01_study_region_map.png` |
+| Study region map | NEU, WCE, and MED | `fig01_study_region_map.svg` |
 | Period definition table | Baseline and AR6-style future periods | `period_definition_table.csv` |
 
 ---
@@ -399,7 +399,7 @@ period_mean_regional_jja_warming.csv
 Figure file:
 
 ```text
-fig02_regional_jja_warming_timeseries.png
+fig02_regional_jja_warming_timeseries.svg
 ```
 
 ---
@@ -449,7 +449,7 @@ model_forced_response.csv
 Figure file:
 
 ```text
-fig03_model_forced_response.png
+fig03_model_forced_response.svg
 ```
 
 ---
@@ -571,10 +571,10 @@ uncertainty_decomposition.csv
 Figure files:
 
 ```text
-fig04_internal_variability.png
-fig05_model_uncertainty.png
-fig06_uncertainty_decomposition.png
-fig07_total_uncertainty_heatmap.png
+fig04_internal_variability.svg
+fig05_model_uncertainty.svg
+fig06_uncertainty_decomposition.svg
+fig07_total_uncertainty_heatmap.svg
 ```
 
 ---
@@ -666,7 +666,7 @@ prediction_ranges.csv
 Figure file:
 
 ```text
-fig08_warming_distribution_prediction_ranges.png
+fig08_warming_distribution_prediction_ranges.svg
 ```
 
 ### 11.2 Signal-to-Noise Ratios as Measures of Signal Robustness
@@ -729,8 +729,8 @@ signal_to_noise_ratios.csv
 Figure files:
 
 ```text
-fig09_total_snr.png
-fig10_internal_snr.png
+fig09_total_snr.svg
+fig10_internal_snr.svg
 ```
 
 ### 11.3 Threshold Exceedance Probabilities as Risk-Based Uncertainty Metrics
@@ -785,7 +785,7 @@ threshold_exceedance_probabilities.csv
 Figure file:
 
 ```text
-fig11_threshold_exceedance_probability.png
+fig11_threshold_exceedance_probability.svg
 ```
 
 ---
@@ -876,10 +876,10 @@ regional_temporal_comparison_summary.csv
 Figure files:
 
 ```text
-fig12_regional_temporal_internal_sd.png
-fig13_regional_temporal_total_sd.png
-fig14_regional_temporal_internal_contribution.png
-fig15_snr_threshold_probability_comparison.png
+fig12_regional_temporal_internal_sd.svg
+fig13_regional_temporal_total_sd.svg
+fig14_regional_temporal_internal_contribution.svg
+fig15_snr_threshold_probability_comparison.svg
 ```
 
 ---
@@ -965,8 +965,8 @@ bootstrap_confidence_intervals.csv
 Figure files:
 
 ```text
-fig16_bootstrap_ci_uncertainty_metrics.png
-fig17_bootstrap_ci_snr_threshold_probability.png
+fig16_bootstrap_ci_uncertainty_metrics.svg
+fig17_bootstrap_ci_snr_threshold_probability.svg
 ```
 
 ### 13.2 Balanced 20-Member Sensitivity Analysis
@@ -1052,7 +1052,7 @@ balanced_20_member_sensitivity.csv
 Figure file:
 
 ```text
-fig18_balanced_20_member_sensitivity.png
+fig18_balanced_20_member_sensitivity.svg
 ```
 
 If the full-member and balanced estimates are close, the report can state that the conclusions are robust to unequal ensemble sizes across models.
@@ -1300,3 +1300,4 @@ This report uses five CMIP6/SSP370 large-ensemble models from MMLEAv2, with 166 
 
 - IPCC AR6 Working Group I, Chapter 4: Future Global Climate: Scenario-Based Projections and Near-Term Information.
 - IPCC AR6 Interactive Atlas: Regional information and future time slices.
+

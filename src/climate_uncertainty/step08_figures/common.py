@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from matplotlib.figure import Figure
 import pandas as pd
 import yaml
 
@@ -13,6 +14,7 @@ from climate_uncertainty.step08_figures.figure_style import (
     PERIOD_LABELS,
     PERIOD_ORDER,
     REGION_ORDER,
+    scaled_fontsize,
 )
 
 
@@ -48,6 +50,26 @@ EXPECTED_BASELINE_PERIOD = "1995-2014"
 EXPECTED_THRESHOLDS: tuple[float, ...] = (2.0, 3.0)
 EXPECTED_YEAR_MIN = 1995
 EXPECTED_YEAR_MAX = 2100
+
+
+def save_figure_without_titles(
+    fig: Figure,
+    output_path: Path,
+    **savefig_kwargs: object,
+) -> None:
+    """Save a figure after removing figure-level titles while keeping subplot titles."""
+    for axis in fig.axes:
+        title_text = axis.get_title().strip()
+        if title_text.startswith("Figure"):
+            axis.set_title("")
+        elif title_text:
+            axis.set_title(title_text, fontsize=scaled_fontsize(9), pad=12)
+
+    suptitle = getattr(fig, "_suptitle", None)
+    if suptitle is not None:
+        suptitle.set_text("")
+
+    fig.savefig(output_path, **savefig_kwargs)
 
 
 def _read_csv(path: Path, table_name: str, required_columns: tuple[str, ...]) -> pd.DataFrame:

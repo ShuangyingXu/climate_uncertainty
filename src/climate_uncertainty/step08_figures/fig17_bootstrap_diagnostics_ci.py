@@ -7,7 +7,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from climate_uncertainty.step08_figures.common import Step08Inputs
+from climate_uncertainty.step08_figures.common import Step08Inputs, save_figure_without_titles
 from climate_uncertainty.step08_figures.figure_style import (
 	ensure_output_parent,
 	region_period_label,
@@ -60,6 +60,7 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 		fontsize=scaled_fontsize(14),
 	)
 	fig.tight_layout(rect=(0, 0, 1, 0.95))
-	fig.savefig(output_path, bbox_inches="tight")
+	save_figure_without_titles(fig, output_path, bbox_inches="tight")
 	plt.close(fig)
 	return output_path
+

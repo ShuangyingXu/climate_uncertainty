@@ -7,7 +7,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from climate_uncertainty.step08_figures.common import Step08Inputs
+from climate_uncertainty.step08_figures.common import Step08Inputs, save_figure_without_titles
 from climate_uncertainty.step08_figures.figure_style import (
 	REGION_COLORS,
 	REGION_ORDER,
@@ -99,6 +99,7 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 	fig.legend(handles, labels, loc="lower center", ncol=4, frameon=True, title="Region")
 	fig.suptitle("Figure 18. Balanced 20-Member Sensitivity Analysis", fontsize=scaled_fontsize(14))
 	fig.tight_layout(rect=(0, 0.06, 1, 0.95))
-	fig.savefig(output_path, bbox_inches="tight")
+	save_figure_without_titles(fig, output_path, bbox_inches="tight")
 	plt.close(fig)
 	return output_path
+

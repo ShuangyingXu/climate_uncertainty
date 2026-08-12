@@ -7,7 +7,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from climate_uncertainty.step08_figures.common import Step08Inputs
+from climate_uncertainty.step08_figures.common import Step08Inputs, save_figure_without_titles
 from climate_uncertainty.step08_figures.figure_style import (
 	MODEL_ORDER,
 	PERIOD_LABELS,
@@ -15,6 +15,7 @@ from climate_uncertainty.step08_figures.figure_style import (
 	REGION_ORDER,
 	REGION_COLORS,
 	ensure_output_parent,
+	scaled_fontsize,
 	sort_region_period,
 )
 
@@ -73,11 +74,15 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 
 		axis.set_title(f"{region} ({inputs.region_names[region]})")
 		axis.set_xticks(x, [PERIOD_LABELS[period] for period in PERIOD_ORDER], rotation=15)
-		axis.set_ylabel("Regional JJA warming (°C, vs 1995-2014)")
+		axis.set_ylabel(
+			"Regional JJA warming (°C, vs 1995-2014)",
+			fontsize=scaled_fontsize(9),
+		)
 
 	fig.suptitle("Figure 2. Regional JJA Warming Time Series and Period Means", fontsize=14)
 	fig.legend(legend_handles, legend_labels, loc="lower center", ncol=2, frameon=True)
 	fig.tight_layout(rect=(0, 0.08, 1, 0.94))
-	fig.savefig(output_path, bbox_inches="tight")
+	save_figure_without_titles(fig, output_path, bbox_inches="tight")
 	plt.close(fig)
 	return output_path
+

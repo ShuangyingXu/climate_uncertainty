@@ -7,7 +7,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from climate_uncertainty.step08_figures.common import Step08Inputs
+from climate_uncertainty.step08_figures.common import Step08Inputs, save_figure_without_titles
 from climate_uncertainty.step08_figures.figure_style import (
 	PERIOD_COLORS,
 	PERIOD_LABELS,
@@ -69,7 +69,7 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 			)
 
 		axis.set_yticks(y, [PERIOD_LABELS[p] for p in PERIOD_ORDER])
-		axis.set_xlabel("Regional JJA warming (°C)")
+		axis.set_xlabel("Regional JJA warming (°C)", fontsize=scaled_fontsize(9))
 		axis.set_title(f"{region} ({inputs.region_names[region]})")
 
 	legend_handles = [
@@ -106,6 +106,7 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 		fontsize=scaled_fontsize(14),
 	)
 	fig.tight_layout(rect=(0, 0.10, 1, 0.94))
-	fig.savefig(output_path, bbox_inches="tight")
+	save_figure_without_titles(fig, output_path, bbox_inches="tight")
 	plt.close(fig)
 	return output_path
+

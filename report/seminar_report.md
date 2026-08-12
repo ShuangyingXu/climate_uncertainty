@@ -173,43 +173,43 @@ Full-vs-balanced comparison for total SD and total SNR:
 
 ### 5.5 Figures
 
-![Figure 1. Study region map (NEU, WCE, MED)](../figures/main/fig01_study_region_map.png)
+![Figure 1. Study region map (NEU, WCE, MED)](../figures/main/fig01_study_region_map.svg)
 
-![Figure 2. Regional JJA warming time series and period means](../figures/main/fig02_regional_jja_warming_timeseries.png)
+![Figure 2. Regional JJA warming time series and period means](../figures/main/fig02_regional_jja_warming_timeseries.svg)
 
-![Figure 3. Model-specific forced response](../figures/main/fig03_model_forced_response.png)
+![Figure 3. Model-specific forced response](../figures/main/fig03_model_forced_response.svg)
 
-![Figure 4. Internal variability by region and period](../figures/main/fig04_internal_variability.png)
+![Figure 4. Internal variability by region and period](../figures/main/fig04_internal_variability.svg)
 
-![Figure 5. Model uncertainty by region and period](../figures/main/fig05_model_uncertainty.png)
+![Figure 5. Model uncertainty by region and period](../figures/main/fig05_model_uncertainty.svg)
 
-![Figure 6. Stacked uncertainty contribution rates](../figures/main/fig06_uncertainty_decomposition.png)
+![Figure 6. Stacked uncertainty contribution rates](../figures/main/fig06_uncertainty_decomposition.svg)
 
-![Figure 7. Total uncertainty heatmap](../figures/main/fig07_total_uncertainty_heatmap.png)
+![Figure 7. Total uncertainty heatmap](../figures/main/fig07_total_uncertainty_heatmap.svg)
 
-![Figure 8. Warming distributions and equal-model-weighted mixture prediction ranges](../figures/main/fig08_warming_distribution_prediction_ranges.png)
+![Figure 8. Warming distributions and equal-model-weighted mixture prediction ranges](../figures/main/fig08_warming_distribution_prediction_ranges.svg)
 
-![Figure 9. Total-uncertainty SNR](../figures/main/fig09_total_snr.png)
+![Figure 9. Total-uncertainty SNR](../figures/main/fig09_total_snr.svg)
 
-![Figure 10. Internal-variability-only SNR](../figures/main/fig10_internal_snr.png)
+![Figure 10. Internal-variability-only SNR](../figures/main/fig10_internal_snr.svg)
 
-![Figure 11. Threshold exceedance probability](../figures/main/fig11_threshold_exceedance_probability.png)
+![Figure 11. Threshold exceedance probability](../figures/main/fig11_threshold_exceedance_probability.svg)
 
-![Figure 12. Regional-temporal internal SD comparison](../figures/main/fig12_regional_temporal_internal_sd.png)
+![Figure 12. Regional-temporal internal SD comparison](../figures/main/fig12_regional_temporal_internal_sd.svg)
 
-![Figure 13. Regional-temporal total SD comparison](../figures/main/fig13_regional_temporal_total_sd.png)
+![Figure 13. Regional-temporal total SD comparison](../figures/main/fig13_regional_temporal_total_sd.svg)
 
-![Figure 14. Regional-temporal internal contribution](../figures/main/fig14_regional_temporal_internal_contribution.png)
+![Figure 14. Regional-temporal internal contribution](../figures/main/fig14_regional_temporal_internal_contribution.svg)
 
-![Figure 15a. Threshold-centered signal-to-noise ratio and exceedance probability](../figures/main/fig15a_threshold_centered_snr_exceedance_probability.png)
+![Figure 15a. Threshold-centered signal-to-noise ratio and exceedance probability](../figures/main/fig15a_threshold_centered_snr_exceedance_probability.svg)
 
-![Figure 15b. Mid-century regional warming distributions relative to 2°C and 3°C thresholds](../figures/main/fig15b_mid_century_warming_distribution_thresholds.png)
+![Figure 15b. Mid-century regional warming distributions relative to 2°C and 3°C thresholds](../figures/main/fig15b_mid_century_warming_distribution_thresholds.svg)
 
-![Figure 16. Bootstrap CI for uncertainty metrics](../figures/appendix/fig16_bootstrap_ci_uncertainty_metrics.png)
+![Figure 16. Bootstrap CI for uncertainty metrics](../figures/appendix/fig16_bootstrap_ci_uncertainty_metrics.svg)
 
-![Figure 17. Bootstrap CI for SNR and threshold probability](../figures/appendix/fig17_bootstrap_ci_snr_threshold_probability.png)
+![Figure 17. Bootstrap CI for SNR and threshold probability](../figures/appendix/fig17_bootstrap_ci_snr_threshold_probability.svg)
 
-![Figure 18. Balanced 20-member sensitivity](../figures/appendix/fig18_balanced_20_member_sensitivity.png)
+![Figure 18. Balanced 20-member sensitivity](../figures/appendix/fig18_balanced_20_member_sensitivity.svg)
 
 ## 5. Discussion
 

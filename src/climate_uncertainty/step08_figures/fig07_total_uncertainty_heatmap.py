@@ -7,7 +7,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from climate_uncertainty.step08_figures.common import Step08Inputs
+from climate_uncertainty.step08_figures.common import Step08Inputs, save_figure_without_titles
 from climate_uncertainty.step08_figures.figure_style import (
 	PERIOD_LABELS,
 	PERIOD_ORDER,
@@ -53,6 +53,7 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 	axis.set_title("Total uncertainty SD by region and period", pad=10)
 	fig.suptitle("Figure 7. Total Uncertainty Heatmap", y=0.99)
 	fig.tight_layout(rect=(0, 0, 1, 0.93))
-	fig.savefig(output_path, bbox_inches="tight")
+	save_figure_without_titles(fig, output_path, bbox_inches="tight")
 	plt.close(fig)
 	return output_path
+
