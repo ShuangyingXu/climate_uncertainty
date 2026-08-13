@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="774.614824pt" height="548.345508pt" viewBox="0 0 774.614824 548.345508" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="645.014883pt" height="400.889508pt" viewBox="0 0 645.014883 400.889508" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-08-12T13:32:38.492837</dc:date>
+    <dc:date>2026-08-13T17:29:50.930155</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,33 +21,33 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 548.345508 
-L 774.614824 548.345508 
-L 774.614824 0 
+   <path d="M 0 400.889508 
+L 645.014883 400.889508 
+L 645.014883 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 43.791973 441.209277 
-L 767.414824 441.209277 
-L 767.414824 7.2 
-L 43.791973 7.2 
+    <path d="M 54.607461 324.569277 
+L 637.814883 324.569277 
+L 637.814883 7.2 
+L 54.607461 7.2 
 z
 " style="fill: #ffffff"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_1">
-      <path d="M 163.750841 441.209277 
-L 163.750841 7.2 
-" clip-path="url(#pdf01e45194)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
+      <path d="M 134.135746 324.569277 
+L 134.135746 7.2 
+" clip-path="url(#p5b4fbd1f35)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_2"/>
      <g id="text_1">
       <!-- NEU -->
-      <g style="fill: #262626" transform="translate(149.498849 455.549487) scale(0.135 -0.135)">
+      <g style="fill: #262626" transform="translate(119.883754 338.909487) scale(0.135 -0.135)">
        <defs>
         <path id="ArialMT-31" d="M 488 0 
 L 488 4581 
@@ -103,7 +103,7 @@ z
        <use xlink:href="#ArialMT-38" transform="translate(138.921875 0)"/>
       </g>
       <!-- (Northern Europe) -->
-      <g style="fill: #262626" transform="translate(109.356388 470.242603) scale(0.135 -0.135)">
+      <g style="fill: #262626" transform="translate(79.741293 353.602603) scale(0.135 -0.135)">
        <defs>
         <path id="ArialMT-b" d="M 1497 -1347 
 Q 1031 -759 709 28 
@@ -332,14 +332,14 @@ z
     </g>
     <g id="xtick_2">
      <g id="line2d_3">
-      <path d="M 405.603398 441.209277 
-L 405.603398 7.2 
-" clip-path="url(#pdf01e45194)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
+      <path d="M 346.211172 324.569277 
+L 346.211172 7.2 
+" clip-path="url(#p5b4fbd1f35)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_4"/>
      <g id="text_2">
       <!-- WCE -->
-      <g style="fill: #262626" transform="translate(389.854805 455.549487) scale(0.135 -0.135)">
+      <g style="fill: #262626" transform="translate(330.462578 338.909487) scale(0.135 -0.135)">
        <defs>
         <path id="ArialMT-3a" d="M 1294 0 
 L 78 4581 
@@ -394,7 +394,7 @@ z
        <use xlink:href="#ArialMT-28" transform="translate(166.609375 0)"/>
       </g>
       <!-- (Western and Central Europe) -->
-      <g style="fill: #262626" transform="translate(315.691289 470.242603) scale(0.135 -0.135)">
+      <g style="fill: #262626" transform="translate(256.299062 353.602603) scale(0.135 -0.135)">
        <defs>
         <path id="ArialMT-56" d="M 197 991 
 L 753 1078 
@@ -542,14 +542,14 @@ z
     </g>
     <g id="xtick_3">
      <g id="line2d_5">
-      <path d="M 647.455956 441.209277 
-L 647.455956 7.2 
-" clip-path="url(#pdf01e45194)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
+      <path d="M 558.286598 324.569277 
+L 558.286598 7.2 
+" clip-path="url(#p5b4fbd1f35)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_6"/>
      <g id="text_3">
       <!-- MED -->
-      <g style="fill: #262626" transform="translate(632.45619 455.549487) scale(0.135 -0.135)">
+      <g style="fill: #262626" transform="translate(543.286832 338.909487) scale(0.135 -0.135)">
        <defs>
         <path id="ArialMT-30" d="M 475 0 
 L 475 4581 
@@ -602,7 +602,7 @@ z
        <use xlink:href="#ArialMT-27" transform="translate(150 0)"/>
       </g>
       <!-- (Mediterranean) -->
-      <g style="fill: #262626" transform="translate(599.439198 470.242603) scale(0.135 -0.135)">
+      <g style="fill: #262626" transform="translate(510.26984 353.602603) scale(0.135 -0.135)">
        <defs>
         <path id="ArialMT-4c" d="M 425 3934 
 L 425 4581 
@@ -640,14 +640,14 @@ z
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
      <g id="line2d_7">
-      <path d="M 43.791973 441.209277 
-L 767.414824 441.209277 
-" clip-path="url(#pdf01e45194)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
+      <path d="M 54.607461 324.569277 
+L 637.814883 324.569277 
+" clip-path="url(#p5b4fbd1f35)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_8"/>
      <g id="text_4">
       <!-- 0 -->
-      <g style="fill: #262626" transform="translate(32.784707 446.123462) scale(0.135 -0.135)">
+      <g style="fill: #262626" transform="translate(43.600195 329.483462) scale(0.135 -0.135)">
        <defs>
         <path id="ArialMT-13" d="M 266 2259 
 Q 266 3072 433 3567 
@@ -681,14 +681,14 @@ z
     </g>
     <g id="ytick_2">
      <g id="line2d_9">
-      <path d="M 43.791973 360.545284 
-L 767.414824 360.545284 
-" clip-path="url(#pdf01e45194)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
+      <path d="M 54.607461 265.583734 
+L 637.814883 265.583734 
+" clip-path="url(#p5b4fbd1f35)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_10"/>
      <g id="text_5">
       <!-- 5 -->
-      <g style="fill: #262626" transform="translate(32.784707 365.459469) scale(0.135 -0.135)">
+      <g style="fill: #262626" transform="translate(43.600195 270.497918) scale(0.135 -0.135)">
        <defs>
         <path id="ArialMT-18" d="M 266 1200 
 L 856 1250 
@@ -722,14 +722,14 @@ z
     </g>
     <g id="ytick_3">
      <g id="line2d_11">
-      <path d="M 43.791973 279.881291 
-L 767.414824 279.881291 
-" clip-path="url(#pdf01e45194)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
+      <path d="M 54.607461 206.59819 
+L 637.814883 206.59819 
+" clip-path="url(#p5b4fbd1f35)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_12"/>
      <g id="text_6">
       <!-- 10 -->
-      <g style="fill: #262626" transform="translate(25.277441 284.795476) scale(0.135 -0.135)">
+      <g style="fill: #262626" transform="translate(36.09293 211.512375) scale(0.135 -0.135)">
        <defs>
         <path id="ArialMT-14" d="M 2384 0 
 L 1822 0 
@@ -751,14 +751,14 @@ z
     </g>
     <g id="ytick_4">
      <g id="line2d_13">
-      <path d="M 43.791973 199.217298 
-L 767.414824 199.217298 
-" clip-path="url(#pdf01e45194)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
+      <path d="M 54.607461 147.612646 
+L 637.814883 147.612646 
+" clip-path="url(#p5b4fbd1f35)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_14"/>
      <g id="text_7">
       <!-- 15 -->
-      <g style="fill: #262626" transform="translate(25.277441 204.131483) scale(0.135 -0.135)">
+      <g style="fill: #262626" transform="translate(36.09293 152.526831) scale(0.135 -0.135)">
        <use xlink:href="#ArialMT-14"/>
        <use xlink:href="#ArialMT-18" transform="translate(55.609375 0)"/>
       </g>
@@ -766,14 +766,14 @@ L 767.414824 199.217298
     </g>
     <g id="ytick_5">
      <g id="line2d_15">
-      <path d="M 43.791973 118.553305 
-L 767.414824 118.553305 
-" clip-path="url(#pdf01e45194)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
+      <path d="M 54.607461 88.627103 
+L 637.814883 88.627103 
+" clip-path="url(#p5b4fbd1f35)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_16"/>
      <g id="text_8">
       <!-- 20 -->
-      <g style="fill: #262626" transform="translate(25.277441 123.46749) scale(0.135 -0.135)">
+      <g style="fill: #262626" transform="translate(36.09293 93.541287) scale(0.135 -0.135)">
        <defs>
         <path id="ArialMT-15" d="M 3222 541 
 L 3222 0 
@@ -808,14 +808,14 @@ z
     </g>
     <g id="ytick_6">
      <g id="line2d_17">
-      <path d="M 43.791973 37.889312 
-L 767.414824 37.889312 
-" clip-path="url(#pdf01e45194)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
+      <path d="M 54.607461 29.641559 
+L 637.814883 29.641559 
+" clip-path="url(#p5b4fbd1f35)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_18"/>
      <g id="text_9">
       <!-- 25 -->
-      <g style="fill: #262626" transform="translate(25.277441 42.803497) scale(0.135 -0.135)">
+      <g style="fill: #262626" transform="translate(36.09293 34.555743) scale(0.135 -0.135)">
        <use xlink:href="#ArialMT-15"/>
        <use xlink:href="#ArialMT-18" transform="translate(55.609375 0)"/>
       </g>
@@ -823,7 +823,7 @@ L 767.414824 37.889312
     </g>
     <g id="text_10">
      <!-- Internal-variability-only SNR (unitless) -->
-     <g style="fill: #262626" transform="translate(18.12041 349.655029) rotate(-90) scale(0.15 -0.15)">
+     <g style="fill: #262626" transform="translate(20.304492 316.425107) rotate(-90) scale(0.18 -0.18)">
       <defs>
        <path id="ArialMT-2c" d="M 597 0 
 L 597 4581 
@@ -1013,126 +1013,126 @@ z
     </g>
    </g>
    <g id="patch_3">
-    <path d="M 76.68392 441.209277 
-L 134.728534 441.209277 
-L 134.728534 385.855926 
-L 76.68392 385.855926 
+    <path d="M 78.465946 324.569277 
+L 115.579146 324.569277 
+L 115.579146 284.09214 
+L 78.465946 284.09214 
 z
-" clip-path="url(#pdf01e45194)" style="fill: #4c78a8"/>
+" clip-path="url(#p5b4fbd1f35)" style="fill: #e7c6cf"/>
    </g>
    <g id="patch_4">
-    <path d="M 318.536478 441.209277 
-L 376.581092 441.209277 
-L 376.581092 366.741449 
-L 318.536478 366.741449 
+    <path d="M 290.541373 324.569277 
+L 327.654572 324.569277 
+L 327.654572 270.114679 
+L 290.541373 270.114679 
 z
-" clip-path="url(#pdf01e45194)" style="fill: #4c78a8"/>
+" clip-path="url(#p5b4fbd1f35)" style="fill: #e7c6cf"/>
    </g>
    <g id="patch_5">
-    <path d="M 560.389035 441.209277 
-L 618.433649 441.209277 
-L 618.433649 317.172894 
-L 560.389035 317.172894 
+    <path d="M 502.616799 324.569277 
+L 539.729998 324.569277 
+L 539.729998 233.867674 
+L 502.616799 233.867674 
 z
-" clip-path="url(#pdf01e45194)" style="fill: #4c78a8"/>
+" clip-path="url(#p5b4fbd1f35)" style="fill: #e7c6cf"/>
    </g>
    <g id="patch_6">
-    <path d="M 134.728534 441.209277 
-L 192.773148 441.209277 
-L 192.773148 342.625343 
-L 134.728534 342.625343 
+    <path d="M 115.579146 324.569277 
+L 152.692346 324.569277 
+L 152.692346 252.479777 
+L 115.579146 252.479777 
 z
-" clip-path="url(#pdf01e45194)" style="fill: #f58518"/>
+" clip-path="url(#p5b4fbd1f35)" style="fill: #c98ba1"/>
    </g>
    <g id="patch_7">
-    <path d="M 376.581092 441.209277 
-L 434.625705 441.209277 
-L 434.625705 303.542607 
-L 376.581092 303.542607 
+    <path d="M 327.654572 324.569277 
+L 364.767772 324.569277 
+L 364.767772 223.900527 
+L 327.654572 223.900527 
 z
-" clip-path="url(#pdf01e45194)" style="fill: #f58518"/>
+" clip-path="url(#p5b4fbd1f35)" style="fill: #c98ba1"/>
    </g>
    <g id="patch_8">
-    <path d="M 618.433649 441.209277 
-L 676.478263 441.209277 
-L 676.478263 241.91713 
-L 618.433649 241.91713 
+    <path d="M 539.729998 324.569277 
+L 576.843198 324.569277 
+L 576.843198 178.836898 
+L 539.729998 178.836898 
 z
-" clip-path="url(#pdf01e45194)" style="fill: #f58518"/>
+" clip-path="url(#p5b4fbd1f35)" style="fill: #c98ba1"/>
    </g>
    <g id="patch_9">
-    <path d="M 192.773148 441.209277 
-L 250.817762 441.209277 
-L 250.817762 231.054261 
-L 192.773148 231.054261 
+    <path d="M 152.692346 324.569277 
+L 189.805545 324.569277 
+L 189.805545 170.893425 
+L 152.692346 170.893425 
 z
-" clip-path="url(#pdf01e45194)" style="fill: #54a24b"/>
+" clip-path="url(#p5b4fbd1f35)" style="fill: #8e5a6a"/>
    </g>
    <g id="patch_10">
-    <path d="M 434.625705 441.209277 
-L 492.670319 441.209277 
-L 492.670319 179.180457 
-L 434.625705 179.180457 
+    <path d="M 364.767772 324.569277 
+L 401.880971 324.569277 
+L 401.880971 132.960707 
+L 364.767772 132.960707 
 z
-" clip-path="url(#pdf01e45194)" style="fill: #54a24b"/>
+" clip-path="url(#p5b4fbd1f35)" style="fill: #8e5a6a"/>
    </g>
    <g id="patch_11">
-    <path d="M 676.478263 441.209277 
-L 734.522876 441.209277 
-L 734.522876 27.867108 
-L 676.478263 27.867108 
+    <path d="M 576.843198 324.569277 
+L 613.956397 324.569277 
+L 613.956397 22.312823 
+L 576.843198 22.312823 
 z
-" clip-path="url(#pdf01e45194)" style="fill: #54a24b"/>
+" clip-path="url(#p5b4fbd1f35)" style="fill: #8e5a6a"/>
    </g>
    <g id="line2d_19">
-    <path d="M 43.791973 425.076479 
-L 767.414824 425.076479 
-" clip-path="url(#pdf01e45194)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #111827; stroke-width: 1.2"/>
+    <path d="M 54.607461 312.772169 
+L 637.814883 312.772169 
+" clip-path="url(#p5b4fbd1f35)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #111827; stroke-width: 1.2"/>
    </g>
    <g id="patch_12">
-    <path d="M 43.791973 441.209277 
-L 43.791973 7.2 
+    <path d="M 54.607461 324.569277 
+L 54.607461 7.2 
 " style="fill: none; stroke: #cccccc; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_13">
-    <path d="M 767.414824 441.209277 
-L 767.414824 7.2 
+    <path d="M 637.814883 324.569277 
+L 637.814883 7.2 
 " style="fill: none; stroke: #cccccc; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_14">
-    <path d="M 43.791973 441.209277 
-L 767.414824 441.209277 
+    <path d="M 54.607461 324.569277 
+L 637.814883 324.569277 
 " style="fill: none; stroke: #cccccc; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_15">
-    <path d="M 43.791973 7.2 
-L 767.414824 7.2 
+    <path d="M 54.607461 7.2 
+L 637.814883 7.2 
 " style="fill: none; stroke: #cccccc; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
   </g>
   <g id="legend_1">
    <g id="patch_16">
-    <path d="M 145.979092 541.595508 
-L 628.635732 541.595508 
-Q 631.335732 541.595508 631.335732 538.895508 
-L 631.335732 520.826074 
-Q 631.335732 518.126074 628.635732 518.126074 
-L 145.979092 518.126074 
-Q 143.279092 518.126074 143.279092 520.826074 
-L 143.279092 538.895508 
-Q 143.279092 541.595508 145.979092 541.595508 
+    <path d="M 81.486563 393.689508 
+L 564.143203 393.689508 
+Q 566.843203 393.689508 566.843203 390.989508 
+L 566.843203 372.920074 
+Q 566.843203 370.220074 564.143203 370.220074 
+L 81.486563 370.220074 
+Q 78.786563 370.220074 78.786563 372.920074 
+L 78.786563 390.989508 
+Q 78.786563 393.689508 81.486563 393.689508 
 z
 " style="fill: #ffffff; opacity: 0.8; stroke: #cccccc; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_20">
-    <path d="M 148.679092 528.629443 
-L 162.179092 528.629443 
-L 175.679092 528.629443 
+    <path d="M 84.186563 380.723443 
+L 97.686563 380.723443 
+L 111.186563 380.723443 
 " style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #111827; stroke-width: 1.2"/>
    </g>
    <g id="text_11">
     <!-- SNR = 1 -->
-    <g style="fill: #262626" transform="translate(186.479092 533.354443) scale(0.135 -0.135)">
+    <g style="fill: #262626" transform="translate(121.986563 385.448443) scale(0.135 -0.135)">
      <defs>
       <path id="ArialMT-20" d="M 3381 2694 
 L 356 2694 
@@ -1158,16 +1158,16 @@ z
     </g>
    </g>
    <g id="patch_17">
-    <path d="M 264.876123 533.354443 
-L 291.876123 533.354443 
-L 291.876123 523.904443 
-L 264.876123 523.904443 
+    <path d="M 200.383594 385.448443 
+L 227.383594 385.448443 
+L 227.383594 375.998443 
+L 200.383594 375.998443 
 z
-" style="fill: #4c78a8"/>
+" style="fill: #e7c6cf"/>
    </g>
    <g id="text_12">
     <!-- 2021-2040 -->
-    <g style="fill: #262626" transform="translate(302.676123 533.354443) scale(0.135 -0.135)">
+    <g style="fill: #262626" transform="translate(238.183594 385.448443) scale(0.135 -0.135)">
      <defs>
       <path id="ArialMT-17" d="M 2069 0 
 L 2069 1097 
@@ -1201,16 +1201,16 @@ z
     </g>
    </g>
    <g id="patch_18">
-    <path d="M 394.229326 533.354443 
-L 421.229326 533.354443 
-L 421.229326 523.904443 
-L 394.229326 523.904443 
+    <path d="M 329.736797 385.448443 
+L 356.736797 385.448443 
+L 356.736797 375.998443 
+L 329.736797 375.998443 
 z
-" style="fill: #f58518"/>
+" style="fill: #c98ba1"/>
    </g>
    <g id="text_13">
     <!-- 2041-2060 -->
-    <g style="fill: #262626" transform="translate(432.029326 533.354443) scale(0.135 -0.135)">
+    <g style="fill: #262626" transform="translate(367.536797 385.448443) scale(0.135 -0.135)">
      <defs>
       <path id="ArialMT-19" d="M 3184 3459 
 L 2625 3416 
@@ -1258,16 +1258,16 @@ z
     </g>
    </g>
    <g id="patch_19">
-    <path d="M 523.582529 533.354443 
-L 550.582529 533.354443 
-L 550.582529 523.904443 
-L 523.582529 523.904443 
+    <path d="M 459.09 385.448443 
+L 486.09 385.448443 
+L 486.09 375.998443 
+L 459.09 375.998443 
 z
-" style="fill: #54a24b"/>
+" style="fill: #8e5a6a"/>
    </g>
    <g id="text_14">
     <!-- 2081-2100 -->
-    <g style="fill: #262626" transform="translate(561.382529 533.354443) scale(0.135 -0.135)">
+    <g style="fill: #262626" transform="translate(496.89 385.448443) scale(0.135 -0.135)">
      <defs>
       <path id="ArialMT-1b" d="M 1131 2484 
 Q 781 2613 612 2850 
@@ -1324,8 +1324,8 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pdf01e45194">
-   <rect x="43.791973" y="7.2" width="723.622852" height="434.009277"/>
+  <clipPath id="p5b4fbd1f35">
+   <rect x="54.607461" y="7.2" width="583.207422" height="317.369277"/>
   </clipPath>
  </defs>
 </svg>

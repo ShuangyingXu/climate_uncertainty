@@ -30,7 +30,7 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 		.agg(full_min="min", full_max="max")
 	)
 
-	fig, axes = plt.subplots(1, len(REGION_ORDER), figsize=(15.5, 5.2), sharex=True, sharey=True)
+	fig, axes = plt.subplots(1, len(REGION_ORDER), figsize=(13.2, 5.2), sharex=True, sharey=True)
 	axes = np.atleast_1d(axes)
 
 	for axis, region in zip(axes, REGION_ORDER):

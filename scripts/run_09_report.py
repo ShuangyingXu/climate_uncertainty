@@ -19,7 +19,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description=(
             "Step 09: build seminar_report.md, seminar_report.qmd, and "
-            "appendix_tables.xlsx from generated tables and figures."
+            "appendix_tables.xlsx, plus report/output table CSVs, from generated tables "
+            "and figures."
         )
     )
     parser.add_argument("root", nargs="?", default=".", help="Project root directory")
@@ -43,6 +44,11 @@ def main() -> None:
         default=None,
         help="Optional custom output path for appendix_tables.xlsx.",
     )
+    parser.add_argument(
+        "--report-output-dir",
+        default=None,
+        help="Optional custom output directory for report table CSV files.",
+    )
     args = parser.parse_args()
 
     result = run_step09_report(
@@ -55,12 +61,17 @@ def main() -> None:
         appendix_tables_output_path=(
             Path(args.appendix_output).resolve() if args.appendix_output else None
         ),
+        report_output_dir=(
+            Path(args.report_output_dir).resolve() if args.report_output_dir else None
+        ),
     )
 
     print(f"Wrote: {result.markdown_path}")
     print(f"Wrote: {result.quarto_path}")
     print(f"Wrote: {result.references_path}")
     print(f"Wrote: {result.appendix_tables_path}")
+    print(f"Wrote report table CSVs: {result.report_output_dir}")
+    print(f"Report table CSV count: {result.report_table_csv_count}")
     print(f"Summary rows: {result.summary_rows}")
     print(f"Threshold rows: {result.threshold_rows}")
     print(f"Figure count: {result.figure_count}")

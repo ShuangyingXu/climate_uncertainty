@@ -23,8 +23,8 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 	ensure_output_parent(output_path)
 	data = sort_region_period(inputs.contribution_percent)
 
-	fig, axes = plt.subplots(1, 3, figsize=(14.5, 5.8), sharey=True)
-	x = np.arange(len(REGION_ORDER))
+	fig, axes = plt.subplots(1, 3, figsize=(10.8, 5.8), sharey=True)
+	x = np.arange(len(REGION_ORDER)) * 0.32
 
 	for axis, period in zip(axes, PERIOD_ORDER):
 		subset = (
@@ -35,17 +35,36 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 		internal_pct = subset["internal_contribution_percent"]
 		model_pct = subset["model_contribution_percent"]
 
-		axis.bar(x, internal_pct, color="#4c78a8", label="Internal contribution")
-		axis.bar(x, model_pct, bottom=internal_pct, color="#f58518", label="Model contribution")
+		axis.bar(
+			x,
+			internal_pct,
+			width=0.23,
+			color="#F3E6A0",
+			edgecolor="#FFFFFF",
+			linewidth=0.6,
+			label="Internal contribution",
+		)
+		axis.bar(
+			x,
+			model_pct,
+			width=0.23,
+			bottom=internal_pct,
+			color="#B7AEC7",
+			edgecolor="#FFFFFF",
+			linewidth=0.6,
+			label="Model contribution",
+		)
 		axis.set_title(PERIOD_LABELS[period])
 		axis.set_xticks(x, REGION_ORDER)
+		axis.set_xlim(x[0] - 0.16, x[-1] + 0.16)
 		axis.set_ylim(0, 100)
-		axis.set_ylabel("Contribution to total uncertainty (%)")
+
+	axes[0].set_ylabel("Contribution to total uncertainty (%)")
 
 	handles, labels = axes[0].get_legend_handles_labels()
 	fig.legend(handles, labels, loc="lower center", ncol=2, frameon=True)
 	fig.suptitle("Figure 6. Stacked Uncertainty Contribution Rates", fontsize=scaled_fontsize(14))
-	fig.tight_layout(rect=(0, 0.08, 1, 0.94))
+	fig.tight_layout(rect=(0, 0.08, 1, 0.94), w_pad=3.4)
 	save_figure_without_titles(fig, output_path, bbox_inches="tight")
 	plt.close(fig)
 	return output_path

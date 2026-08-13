@@ -23,9 +23,9 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 	ensure_output_parent(output_path)
 	data = sort_region_period(inputs.internal_variability)
 
-	x = np.arange(len(REGION_ORDER))
-	width = 0.24
-	fig, axis = plt.subplots(figsize=(11.0, 6.2))
+	x = np.arange(len(REGION_ORDER)) * 0.80
+	width = 0.14
+	fig, axis = plt.subplots(figsize=(9.2, 6.2))
 
 	for idx, period in enumerate(PERIOD_ORDER):
 		series = (
@@ -42,6 +42,7 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 		)
 
 	axis.set_xticks(x, [f"{region}\n({inputs.region_names[region]})" for region in REGION_ORDER])
+	axis.set_xlim(x[0] - 0.30, x[-1] + 0.30)
 	axis.set_ylabel("Internal variability SD (°C)")
 	axis.set_title("Figure 4. Internal Variability by Region and Period")
 	handles, labels = axis.get_legend_handles_labels()

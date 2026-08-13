@@ -1210,7 +1210,7 @@ The sensitivity analysis supports the use of equal model weighting in the main w
 | Figure | Title | Main message |
 |---:|---|---|
 | 1 | Study region map | Shows NEU, WCE, and MED |
-| 2 | Regional JJA warming time series and period means | Shows warming evolution and AR6-style periods |
+| 2 | Regional JJA Warming across Future Periods | Shows warming evolution and AR6-style periods |
 | 3 | Model-specific forced response | Shows between-model differences in forced warming |
 | 4 | Internal variability by region and period | Shows where internal variability is larger |
 | 5 | Model uncertainty by region and period | Shows between-model uncertainty |

@@ -33,9 +33,9 @@ REGION_COLORS: dict[str, str] = {
 }
 
 PERIOD_COLORS: dict[str, str] = {
-	"P1": "#4c78a8",
-	"P2": "#f58518",
-	"P3": "#54a24b",
+	"P1": "#E7C6CF",
+	"P2": "#C98BA1",
+	"P3": "#8E5A6A",
 }
 
 TEXT_SCALE: float = 1.5

@@ -29,7 +29,7 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 		.reindex(index=REGION_ORDER, columns=PERIOD_ORDER)
 	)
 
-	fig, axis = plt.subplots(figsize=(8, 5.6))
+	fig, axis = plt.subplots(figsize=(6.2, 5.6))
 	mesh = axis.imshow(pivot.values, cmap="YlOrRd", aspect="auto")
 
 	axis.set_xticks(np.arange(len(PERIOD_ORDER)), [PERIOD_LABELS[p] for p in PERIOD_ORDER])
@@ -38,18 +38,19 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 	for i in range(len(REGION_ORDER)):
 		for j in range(len(PERIOD_ORDER)):
 			value = pivot.iloc[i, j]
+			text_color = "#ffffff" if (i == 0 and j == len(PERIOD_ORDER) - 1) else "#111827"
 			axis.text(
 				j,
 				i,
 				f"{value:.2f}",
 				ha="center",
 				va="center",
-				color="#111827",
+				color=text_color,
 				fontsize=scaled_fontsize(9),
 			)
 
 	cbar = fig.colorbar(mesh, ax=axis)
-	cbar.set_label("Total uncertainty SD (°C)")
+	cbar.set_label("Total uncertainty SD (°C)", labelpad=16)
 	axis.set_title("Total uncertainty SD by region and period", pad=10)
 	fig.suptitle("Figure 7. Total Uncertainty Heatmap", y=0.99)
 	fig.tight_layout(rect=(0, 0, 1, 0.93))
