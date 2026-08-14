@@ -126,7 +126,75 @@ $$
 | WCE | 2041-2060 | 2.606 | 0.688 | 0.197 | 0.803 | 3.785 | 0.770 | 0.341 |
 | WCE | 2081-2100 | 5.444 | 1.169 | 0.082 | 0.918 | 4.657 | 1.000 | 1.000 |
 
-### 5.3 Prediction Ranges
+### 5.3 Model-Specific Forced Responses
+
+Model-specific forced responses are shown together with the equal-model-weighted multi-model mean for each region and future period.
+
+| model | region | period | Model forced response (C) | Multi-model mean (C) |
+| --- | --- | --- | --- | --- |
+| ACCESS-ESM1-5 | MED | 2021-2040 | 1.401 | 1.289 |
+| CanESM5 | MED | 2021-2040 | 1.723 | 1.289 |
+| CESM2(CMIP6) | MED | 2021-2040 | 0.955 | 1.289 |
+| E3SMv2 | MED | 2021-2040 | 1.548 | 1.289 |
+| MPI-ESM1-2-LR | MED | 2021-2040 | 0.819 | 1.289 |
+| ACCESS-ESM1-5 | MED | 2041-2060 | 2.457 | 2.409 |
+| CanESM5 | MED | 2041-2060 | 3.113 | 2.409 |
+| CESM2(CMIP6) | MED | 2041-2060 | 1.940 | 2.409 |
+| E3SMv2 | MED | 2041-2060 | 2.788 | 2.409 |
+| MPI-ESM1-2-LR | MED | 2041-2060 | 1.748 | 2.409 |
+| ACCESS-ESM1-5 | MED | 2081-2100 | 4.690 | 4.943 |
+| CanESM5 | MED | 2081-2100 | 6.217 | 4.943 |
+| CESM2(CMIP6) | MED | 2081-2100 | 4.195 | 4.943 |
+| E3SMv2 | MED | 2081-2100 | 5.806 | 4.943 |
+| MPI-ESM1-2-LR | MED | 2081-2100 | 3.806 | 4.943 |
+| ACCESS-ESM1-5 | NEU | 2021-2040 | 0.649 | 0.983 |
+| CanESM5 | NEU | 2021-2040 | 1.535 | 0.983 |
+| CESM2(CMIP6) | NEU | 2021-2040 | 0.372 | 0.983 |
+| E3SMv2 | NEU | 2021-2040 | 1.643 | 0.983 |
+| MPI-ESM1-2-LR | NEU | 2021-2040 | 0.717 | 0.983 |
+| ACCESS-ESM1-5 | NEU | 2041-2060 | 1.552 | 1.959 |
+| CanESM5 | NEU | 2041-2060 | 2.770 | 1.959 |
+| CESM2(CMIP6) | NEU | 2041-2060 | 1.095 | 1.959 |
+| E3SMv2 | NEU | 2041-2060 | 2.978 | 1.959 |
+| MPI-ESM1-2-LR | NEU | 2041-2060 | 1.399 | 1.959 |
+| ACCESS-ESM1-5 | NEU | 2081-2100 | 3.776 | 4.022 |
+| CanESM5 | NEU | 2081-2100 | 5.429 | 4.022 |
+| CESM2(CMIP6) | NEU | 2081-2100 | 2.237 | 4.022 |
+| E3SMv2 | NEU | 2081-2100 | 6.084 | 4.022 |
+| MPI-ESM1-2-LR | NEU | 2081-2100 | 2.585 | 4.022 |
+| ACCESS-ESM1-5 | WCE | 2021-2040 | 1.472 | 1.379 |
+| CanESM5 | WCE | 2021-2040 | 1.827 | 1.379 |
+| CESM2(CMIP6) | WCE | 2021-2040 | 1.002 | 1.379 |
+| E3SMv2 | WCE | 2021-2040 | 1.720 | 1.379 |
+| MPI-ESM1-2-LR | WCE | 2021-2040 | 0.875 | 1.379 |
+| ACCESS-ESM1-5 | WCE | 2041-2060 | 2.649 | 2.606 |
+| CanESM5 | WCE | 2041-2060 | 3.317 | 2.606 |
+| CESM2(CMIP6) | WCE | 2041-2060 | 2.181 | 2.606 |
+| E3SMv2 | WCE | 2041-2060 | 3.064 | 2.606 |
+| MPI-ESM1-2-LR | WCE | 2041-2060 | 1.816 | 2.606 |
+| ACCESS-ESM1-5 | WCE | 2081-2100 | 5.526 | 5.444 |
+| CanESM5 | WCE | 2081-2100 | 6.556 | 5.444 |
+| CESM2(CMIP6) | WCE | 2081-2100 | 4.749 | 5.444 |
+| E3SMv2 | WCE | 2081-2100 | 6.453 | 5.444 |
+| MPI-ESM1-2-LR | WCE | 2081-2100 | 3.936 | 5.444 |
+
+### 5.4 Internal and Model Uncertainty Magnitudes
+
+Internal, model, and total uncertainty magnitudes are reported as both variance and standard deviation.
+
+| region | period | Internal variance (C^2) | Internal SD (C) | Model variance (C^2) | Model SD (C) | Total variance (C^2) | Total SD (C) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MED | 2021-2040 | 0.028 | 0.168 | 0.150 | 0.387 | 0.178 | 0.422 |
+| MED | 2041-2060 | 0.038 | 0.195 | 0.325 | 0.570 | 0.363 | 0.602 |
+| MED | 2081-2100 | 0.037 | 0.193 | 1.071 | 1.035 | 1.109 | 1.053 |
+| NEU | 2021-2040 | 0.082 | 0.287 | 0.324 | 0.569 | 0.406 | 0.637 |
+| NEU | 2041-2060 | 0.103 | 0.321 | 0.731 | 0.855 | 0.834 | 0.913 |
+| NEU | 2081-2100 | 0.095 | 0.309 | 2.886 | 1.699 | 2.982 | 1.727 |
+| WCE | 2021-2040 | 0.089 | 0.299 | 0.180 | 0.425 | 0.270 | 0.519 |
+| WCE | 2041-2060 | 0.093 | 0.305 | 0.381 | 0.617 | 0.474 | 0.688 |
+| WCE | 2081-2100 | 0.112 | 0.335 | 1.254 | 1.120 | 1.366 | 1.169 |
+
+### 5.5 Prediction Ranges
 
 The quantiles below are computed from the equal-model-weighted mixture distribution over all model-member warming values, so the 90% width reflects both internal variability and model uncertainty under fixed SSP370.
 
@@ -142,7 +210,7 @@ The quantiles below are computed from the equal-model-weighted mixture distribut
 | WCE | 2041-2060 | 2.606 | 1.636 | 2.722 | 3.499 | 1.863 |
 | WCE | 2081-2100 | 5.444 | 3.768 | 5.558 | 6.787 | 3.019 |
 
-### 5.4 Robustness Diagnostics
+### 5.6 Robustness Diagnostics
 
 Average bootstrap CI width by metric:
 
@@ -171,45 +239,45 @@ Full-vs-balanced comparison for total SD and total SNR:
 | WCE | 2041-2060 | 0.688 | 0.685 | 3.785 | 3.809 |
 | WCE | 2081-2100 | 1.169 | 1.171 | 4.657 | 4.652 |
 
-### 5.5 Figures
+### 5.7 Figures
 
-![Figure 1. Study region map (NEU, WCE, MED)](../figures/main/fig01_study_region_map.png)
+![Figure 1. Study region map (NEU, WCE, MED)](../figures/main/fig01_study_region_map.svg)
 
-![Figure 2. Regional JJA warming time series and period means](../figures/main/fig02_regional_jja_warming_timeseries.png)
+![Figure 2. Regional JJA Warming across Future Periods](../figures/main/fig02_regional_jja_warming_timeseries.svg)
 
-![Figure 3. Model-specific forced response](../figures/main/fig03_model_forced_response.png)
+![Figure 3. Model-specific forced response](../figures/main/fig03_model_forced_response.svg)
 
-![Figure 4. Internal variability by region and period](../figures/main/fig04_internal_variability.png)
+![Figure 4. Internal variability by region and period](../figures/main/fig04_internal_variability.svg)
 
-![Figure 5. Model uncertainty by region and period](../figures/main/fig05_model_uncertainty.png)
+![Figure 5. Model uncertainty by region and period](../figures/main/fig05_model_uncertainty.svg)
 
-![Figure 6. Stacked uncertainty contribution rates](../figures/main/fig06_uncertainty_decomposition.png)
+![Figure 6. Stacked uncertainty contribution rates](../figures/main/fig06_uncertainty_decomposition.svg)
 
-![Figure 7. Total uncertainty heatmap](../figures/main/fig07_total_uncertainty_heatmap.png)
+![Figure 7. Total uncertainty heatmap](../figures/main/fig07_total_uncertainty_heatmap.svg)
 
-![Figure 8. Warming distributions and equal-model-weighted mixture prediction ranges](../figures/main/fig08_warming_distribution_prediction_ranges.png)
+![Figure 8. Warming distributions and equal-model-weighted mixture prediction ranges](../figures/main/fig08_warming_distribution_prediction_ranges.svg)
 
-![Figure 9. Total-uncertainty SNR](../figures/main/fig09_total_snr.png)
+![Figure 9. Total-uncertainty SNR](../figures/main/fig09_total_snr.svg)
 
-![Figure 10. Internal-variability-only SNR](../figures/main/fig10_internal_snr.png)
+![Figure 10. Internal-variability-only SNR](../figures/main/fig10_internal_snr.svg)
 
-![Figure 11. Threshold exceedance probability](../figures/main/fig11_threshold_exceedance_probability.png)
+![Figure 11. Threshold exceedance probability](../figures/main/fig11_threshold_exceedance_probability.svg)
 
-![Figure 12. Regional-temporal internal SD comparison](../figures/main/fig12_regional_temporal_internal_sd.png)
+![Figure 12. Regional-temporal internal SD comparison](../figures/main/fig12_regional_temporal_internal_sd.svg)
 
-![Figure 13. Regional-temporal total SD comparison](../figures/main/fig13_regional_temporal_total_sd.png)
+![Figure 13. Regional-temporal total SD comparison](../figures/main/fig13_regional_temporal_total_sd.svg)
 
-![Figure 14. Regional-temporal internal contribution](../figures/main/fig14_regional_temporal_internal_contribution.png)
+![Figure 14. Regional-temporal internal contribution](../figures/main/fig14_regional_temporal_internal_contribution.svg)
 
-![Figure 15a. Threshold-centered signal-to-noise ratio and exceedance probability](../figures/main/fig15a_threshold_centered_snr_exceedance_probability.png)
+![Figure 15a. Threshold-centered signal-to-noise ratio and exceedance probability](../figures/main/fig15a_threshold_centered_snr_exceedance_probability.svg)
 
-![Figure 15b. Mid-century regional warming distributions relative to 2°C and 3°C thresholds](../figures/main/fig15b_mid_century_warming_distribution_thresholds.png)
+![Figure 15b. Mid-century regional warming distributions relative to 2°C and 3°C thresholds](../figures/main/fig15b_mid_century_warming_distribution_thresholds.svg)
 
-![Figure 16. Bootstrap CI for uncertainty metrics](../figures/appendix/fig16_bootstrap_ci_uncertainty_metrics.png)
+![Figure 16. Bootstrap CI for uncertainty metrics](../figures/appendix/fig16_bootstrap_ci_uncertainty_metrics.svg)
 
-![Figure 17. Bootstrap CI for SNR and threshold probability](../figures/appendix/fig17_bootstrap_ci_snr_threshold_probability.png)
+![Figure 17. Bootstrap CI for SNR and threshold probability](../figures/appendix/fig17_bootstrap_ci_snr_threshold_probability.svg)
 
-![Figure 18. Balanced 20-member sensitivity](../figures/appendix/fig18_balanced_20_member_sensitivity.png)
+![Figure 18. Balanced 20-member sensitivity](../figures/appendix/fig18_balanced_20_member_sensitivity.svg)
 
 ## 5. Discussion
 

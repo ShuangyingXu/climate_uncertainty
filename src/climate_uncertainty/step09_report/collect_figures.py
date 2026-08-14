@@ -6,28 +6,28 @@ from dataclasses import dataclass
 from pathlib import Path
 
 MAIN_FIGURE_FILENAMES: tuple[str, ...] = (
-	"fig01_study_region_map.png",
-	"fig02_regional_jja_warming_timeseries.png",
-	"fig03_model_forced_response.png",
-	"fig04_internal_variability.png",
-	"fig05_model_uncertainty.png",
-	"fig06_uncertainty_decomposition.png",
-	"fig07_total_uncertainty_heatmap.png",
-	"fig08_warming_distribution_prediction_ranges.png",
-	"fig09_total_snr.png",
-	"fig10_internal_snr.png",
-	"fig11_threshold_exceedance_probability.png",
-	"fig12_regional_temporal_internal_sd.png",
-	"fig13_regional_temporal_total_sd.png",
-	"fig14_regional_temporal_internal_contribution.png",
-	"fig15a_threshold_centered_snr_exceedance_probability.png",
-	"fig15b_mid_century_warming_distribution_thresholds.png",
+	"fig01_study_region_map.svg",
+	"fig02_regional_jja_warming_timeseries.svg",
+	"fig03_model_forced_response.svg",
+	"fig04_internal_variability.svg",
+	"fig05_model_uncertainty.svg",
+	"fig06_uncertainty_decomposition.svg",
+	"fig07_total_uncertainty_heatmap.svg",
+	"fig08_warming_distribution_prediction_ranges.svg",
+	"fig09_total_snr.svg",
+	"fig10_internal_snr.svg",
+	"fig11_threshold_exceedance_probability.svg",
+	"fig12_regional_temporal_internal_sd.svg",
+	"fig13_regional_temporal_total_sd.svg",
+	"fig14_regional_temporal_internal_contribution.svg",
+	"fig15a_threshold_centered_snr_exceedance_probability.svg",
+	"fig15b_mid_century_warming_distribution_thresholds.svg",
 )
 
 APPENDIX_FIGURE_FILENAMES: tuple[str, ...] = (
-	"fig16_bootstrap_ci_uncertainty_metrics.png",
-	"fig17_bootstrap_ci_snr_threshold_probability.png",
-	"fig18_balanced_20_member_sensitivity.png",
+	"fig16_bootstrap_ci_uncertainty_metrics.svg",
+	"fig17_bootstrap_ci_snr_threshold_probability.svg",
+	"fig18_balanced_20_member_sensitivity.svg",
 )
 
 
@@ -68,3 +68,4 @@ def collect_figures(project_root: Path) -> ReportFigures:
 
 
 __all__ = ["ReportFigures", "collect_figures"]
+

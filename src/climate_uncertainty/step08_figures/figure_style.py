@@ -33,9 +33,9 @@ REGION_COLORS: dict[str, str] = {
 }
 
 PERIOD_COLORS: dict[str, str] = {
-	"P1": "#4c78a8",
-	"P2": "#f58518",
-	"P3": "#54a24b",
+	"P1": "#E7D1D7",
+	"P2": "#C49CAA",
+	"P3": "#8C6B76",
 }
 
 TEXT_SCALE: float = 1.5
@@ -89,3 +89,4 @@ def sort_region_period(frame: pd.DataFrame) -> pd.DataFrame:
 def region_period_label(frame: pd.DataFrame) -> pd.Series:
 	"""Build compact labels for region-period points."""
 	return frame["region"].astype(str) + "-" + frame["period_id"].astype(str)
+

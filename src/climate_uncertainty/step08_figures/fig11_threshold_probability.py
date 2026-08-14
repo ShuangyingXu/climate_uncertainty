@@ -7,7 +7,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from climate_uncertainty.step08_figures.common import Step08Inputs
+from climate_uncertainty.step08_figures.common import Step08Inputs, save_figure_without_titles
 from climate_uncertainty.step08_figures.figure_style import (
 	PERIOD_LABELS,
 	PERIOD_ORDER,
@@ -45,13 +45,17 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 
 		for i in range(len(REGION_ORDER)):
 			for j in range(len(PERIOD_ORDER)):
+				value = float(pivot.iloc[i, j])
+				rgba = mesh.cmap(mesh.norm(value))
+				luminance = 0.2126 * rgba[0] + 0.7152 * rgba[1] + 0.0722 * rgba[2]
+				text_color = "white" if luminance < 0.5 else "#111827"
 				axis.text(
 					j,
 					i,
-					f"{pivot.iloc[i, j]:.1f}%",
+					f"{value:.1f}%",
 					ha="center",
 					va="center",
-					color="#111827",
+					color=text_color,
 					fontsize=scaled_fontsize(9),
 				)
 
@@ -64,6 +68,7 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 		fontsize=scaled_fontsize(14),
 		y=0.98,
 	)
-	fig.savefig(output_path, bbox_inches="tight")
+	save_figure_without_titles(fig, output_path, bbox_inches="tight")
 	plt.close(fig)
 	return output_path
+

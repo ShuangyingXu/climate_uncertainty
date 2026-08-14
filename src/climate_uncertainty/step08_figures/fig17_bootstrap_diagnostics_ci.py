@@ -48,11 +48,13 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 			fmt="o",
 			color="#d62728",
 			ecolor="#4b5563",
-			elinewidth=1.2,
-			capsize=3,
+			elinewidth=1.8,
+			capsize=4,
+			markersize=8,
+			markeredgewidth=1.0,
 		)
-		axis.set_title(title)
-		axis.set_xticks(x, labels, rotation=65, ha="right")
+		axis.set_title(title, fontsize=scaled_fontsize(10))
+		axis.set_xticks(x, labels, rotation=90, ha="center", va="top")
 		axis.grid(True, linestyle=":", alpha=0.45)
 
 	fig.suptitle(
@@ -60,6 +62,10 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 		fontsize=scaled_fontsize(14),
 	)
 	fig.tight_layout(rect=(0, 0, 1, 0.95))
+	suptitle = getattr(fig, "_suptitle", None)
+	if suptitle is not None:
+		suptitle.set_text("")
 	fig.savefig(output_path, bbox_inches="tight")
 	plt.close(fig)
 	return output_path
+

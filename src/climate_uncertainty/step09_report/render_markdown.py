@@ -11,12 +11,29 @@ from climate_uncertainty.step09_report.collect_tables import ReportTables, colle
 
 REPORT_TITLE = "Statistical Decomposition of Uncertainty in Regional Summer Temperature Change Using MMLEAv2"
 PERIOD_ORDER = {"P1": 1, "P2": 2, "P3": 3}
+MODEL_ORDER = {
+	"ACCESS-ESM1-5": 1,
+	"CanESM5": 2,
+	"CESM2(CMIP6)": 3,
+	"E3SMv2": 4,
+	"MPI-ESM1-2-LR": 5,
+}
 
 
 def _sort_region_period(data: pd.DataFrame) -> pd.DataFrame:
 	frame = data.copy()
 	frame["_period_order"] = frame["period_id"].map(PERIOD_ORDER)
 	frame = frame.sort_values(["region", "_period_order"]).drop(columns=["_period_order"])
+	return frame.reset_index(drop=True)
+
+
+def _sort_model_region_period(data: pd.DataFrame) -> pd.DataFrame:
+	frame = data.copy()
+	frame["_period_order"] = frame["period_id"].map(PERIOD_ORDER)
+	frame["_model_order"] = frame["model"].map(MODEL_ORDER)
+	frame = frame.sort_values(["region", "_period_order", "_model_order"]).drop(
+		columns=["_period_order", "_model_order"]
+	)
 	return frame.reset_index(drop=True)
 
 
@@ -55,7 +72,7 @@ def _relative_from_report(project_root: Path, path: Path) -> str:
 def _render_figure_links(project_root: Path, figures: ReportFigures) -> str:
 	captions = {
 		"fig01": "Figure 1. Study region map (NEU, WCE, MED)",
-		"fig02": "Figure 2. Regional JJA warming time series and period means",
+		"fig02": "Figure 2. Regional JJA Warming across Future Periods",
 		"fig03": "Figure 3. Model-specific forced response",
 		"fig04": "Figure 4. Internal variability by region and period",
 		"fig05": "Figure 5. Model uncertainty by region and period",
@@ -164,6 +181,8 @@ def build_markdown_report(
 	fig = figures if figures is not None else collect_figures(root)
 
 	summary = _sort_region_period(tbl.regional_temporal_comparison_summary)
+	forced_response = _sort_model_region_period(tbl.model_forced_response)
+	uncertainty_components = _sort_region_period(tbl.uncertainty_decomposition)
 	prediction = _sort_region_period(tbl.prediction_ranges)
 	threshold = _sort_region_period(tbl.threshold_exceedance_probabilities)
 	bootstrap = tbl.bootstrap_confidence_intervals.copy()
@@ -228,6 +247,43 @@ def build_markdown_report(
 			"total_snr": "Total SNR",
 			"probability_exceeding_2c": "P(DeltaT > 2C)",
 			"probability_exceeding_3c": "P(DeltaT > 3C)",
+		},
+	)
+
+	forced_response_table = _table_to_markdown(
+		forced_response,
+		[
+			"model",
+			"region",
+			"period",
+			"model_ensemble_mean_warming",
+			"multimodel_mean_warming",
+		],
+		{
+			"model_ensemble_mean_warming": "Model forced response (C)",
+			"multimodel_mean_warming": "Multi-model mean (C)",
+		},
+	)
+
+	uncertainty_magnitudes_table = _table_to_markdown(
+		uncertainty_components,
+		[
+			"region",
+			"period",
+			"internal_variance",
+			"internal_sd",
+			"model_variance",
+			"model_sd",
+			"total_variance",
+			"total_sd",
+		],
+		{
+			"internal_variance": "Internal variance (C^2)",
+			"internal_sd": "Internal SD (C)",
+			"model_variance": "Model variance (C^2)",
+			"model_sd": "Model SD (C)",
+			"total_variance": "Total variance (C^2)",
+			"total_sd": "Total SD (C)",
 		},
 	)
 
@@ -351,13 +407,25 @@ Step 09 reuses generated CSV outputs from Steps 05-08 and does not recompute cli
 
 {summary_table}
 
-### 5.3 Prediction Ranges
+### 5.3 Model-Specific Forced Responses
+
+Model-specific forced responses are shown together with the equal-model-weighted multi-model mean for each region and future period.
+
+{forced_response_table}
+
+### 5.4 Internal and Model Uncertainty Magnitudes
+
+Internal, model, and total uncertainty magnitudes are reported as both variance and standard deviation.
+
+{uncertainty_magnitudes_table}
+
+### 5.5 Prediction Ranges
 
 The quantiles below are computed from the equal-model-weighted mixture distribution over all model-member warming values, so the 90% width reflects both internal variability and model uncertainty under fixed SSP370.
 
 {prediction_table}
 
-### 5.4 Robustness Diagnostics
+### 5.6 Robustness Diagnostics
 
 Average bootstrap CI width by metric:
 
@@ -367,7 +435,7 @@ Full-vs-balanced comparison for total SD and total SNR:
 
 {balanced_table}
 
-### 5.5 Figures
+### 5.7 Figures
 
 {_render_figure_links(root, fig)}
 """.strip()
