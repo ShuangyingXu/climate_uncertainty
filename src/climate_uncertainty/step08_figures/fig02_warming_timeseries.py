@@ -72,12 +72,15 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 			legend_handles.append(mm_line)
 			legend_labels.append("Multi-model mean")
 
-		axis.set_title(f"{region} ({inputs.region_names[region]})")
+		axis.set_title(
+			f"{region} ({inputs.region_names[region]})",
+			fontsize=scaled_fontsize(12.5),
+		)
 		axis.set_xticks(x, [PERIOD_LABELS[period] for period in PERIOD_ORDER], rotation=0)
 
 	axes[0].set_ylabel(
-		"Regional JJA warming (°C, vs 1995-2014)",
-		fontsize=scaled_fontsize(9),
+		"Regional JJA warming\n(°C, vs 1995-2014)",
+		fontsize=scaled_fontsize(10.5),
 		labelpad=scaled_fontsize(10),
 	)
 

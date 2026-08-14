@@ -39,9 +39,9 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 			x,
 			internal_pct,
 			width=0.23,
-			color="#F3E6A0",
+			color="#E8DFC0",
 			edgecolor="#FFFFFF",
-			linewidth=0.6,
+			linewidth=1.0,
 			label="Internal contribution",
 		)
 		axis.bar(
@@ -49,10 +49,20 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 			model_pct,
 			width=0.23,
 			bottom=internal_pct,
-			color="#B7AEC7",
+			color="#A9A6AE",
 			edgecolor="#FFFFFF",
-			linewidth=0.6,
+			linewidth=1.0,
 			label="Model contribution",
+		)
+		separator_y = internal_pct.to_numpy(dtype=float)
+		valid = ~np.isnan(separator_y)
+		axis.hlines(
+			separator_y[valid],
+			x[valid] - 0.115,
+			x[valid] + 0.115,
+			colors="#FFFFFF",
+			linewidth=1.3,
+			zorder=5,
 		)
 		axis.set_title(PERIOD_LABELS[period])
 		axis.set_xticks(x, REGION_ORDER)

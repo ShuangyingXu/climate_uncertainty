@@ -6,6 +6,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.colors import LinearSegmentedColormap
 
 from climate_uncertainty.step08_figures.common import Step08Inputs, save_figure_without_titles
 from climate_uncertainty.step08_figures.figure_style import (
@@ -30,7 +31,11 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 	)
 
 	fig, axis = plt.subplots(figsize=(6.2, 5.6))
-	mesh = axis.imshow(pivot.values, cmap="YlOrRd", aspect="auto")
+	muted_warm = LinearSegmentedColormap.from_list(
+		"muted_warm",
+		["#f8f4ea", "#edd8bc", "#d9b188", "#bc7f62"],
+	)
+	mesh = axis.imshow(pivot.values, cmap=muted_warm, aspect="auto")
 
 	axis.set_xticks(np.arange(len(PERIOD_ORDER)), [PERIOD_LABELS[p] for p in PERIOD_ORDER])
 	axis.set_yticks(np.arange(len(REGION_ORDER)), REGION_ORDER)

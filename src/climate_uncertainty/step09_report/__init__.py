@@ -151,73 +151,87 @@ def write_report_table_csvs(
 
 	master_summary = _sort_region_period(tables.regional_temporal_comparison_summary).rename(
 		columns={
-			"multimodel_mean_warming": "Mean warming (C)",
-			"total_sd": "Total SD (C)",
+			"multimodel_mean_warming": "Mean warming (°C)",
+			"total_sd": "Total SD (°C)",
 			"internal_contribution": "Internal contribution",
 			"model_contribution": "Model contribution",
 			"total_snr": "Total SNR",
-			"probability_exceeding_2c": "P(DeltaT > 2C)",
-			"probability_exceeding_3c": "P(DeltaT > 3C)",
+			"probability_exceeding_2c": "P(ΔT > 2°C)",
+			"probability_exceeding_3c": "P(ΔT > 3°C)",
 		}
 	)
 	master_summary = master_summary[
 		[
 			"region",
 			"period",
-			"Mean warming (C)",
-			"Total SD (C)",
+			"Mean warming (°C)",
+			"Total SD (°C)",
 			"Internal contribution",
 			"Model contribution",
 			"Total SNR",
-			"P(DeltaT > 2C)",
-			"P(DeltaT > 3C)",
+			"P(ΔT > 2°C)",
+			"P(ΔT > 3°C)",
 		]
 	]
 
 	forced_response = _sort_model_region_period(tables.model_forced_response).rename(
 		columns={
-			"model_ensemble_mean_warming": "Model forced response (C)",
-			"multimodel_mean_warming": "Multi-model mean (C)",
+			"model_ensemble_mean_warming": "Model forced response (°C)",
+			"multimodel_mean_warming": "Multi-model mean (°C)",
 		}
 	)
 	forced_response = forced_response[
-		["model", "region", "period", "Model forced response (C)", "Multi-model mean (C)"]
+		[
+			"model",
+			"region",
+			"period",
+			"Model forced response (°C)",
+			"Multi-model mean (°C)",
+		]
 	]
 
 	uncertainty_magnitudes = _sort_region_period(tables.uncertainty_decomposition).rename(
 		columns={
-			"internal_variance": "Internal variance (C^2)",
-			"internal_sd": "Internal SD (C)",
-			"model_variance": "Model variance (C^2)",
-			"model_sd": "Model SD (C)",
-			"total_variance": "Total variance (C^2)",
-			"total_sd": "Total SD (C)",
+			"internal_variance": "Internal variance (°C²)",
+			"internal_sd": "Internal SD (°C)",
+			"model_variance": "Model variance (°C²)",
+			"model_sd": "Model SD (°C)",
+			"total_variance": "Total variance (°C²)",
+			"total_sd": "Total SD (°C)",
 		}
 	)
 	uncertainty_magnitudes = uncertainty_magnitudes[
 		[
 			"region",
 			"period",
-			"Internal variance (C^2)",
-			"Internal SD (C)",
-			"Model variance (C^2)",
-			"Model SD (C)",
-			"Total variance (C^2)",
-			"Total SD (C)",
+			"Internal variance (°C²)",
+			"Internal SD (°C)",
+			"Model variance (°C²)",
+			"Model SD (°C)",
+			"Total variance (°C²)",
+			"Total SD (°C)",
 		]
 	]
 
 	prediction_ranges = _sort_region_period(tables.prediction_ranges).rename(
 		columns={
-			"multimodel_mean_warming": "Mean warming (C)",
-			"quantile_05": "Q05 (C)",
-			"quantile_50": "Q50 (C)",
-			"quantile_95": "Q95 (C)",
-			"prediction_range_90_width": "90% width (C)",
+			"multimodel_mean_warming": "Mean warming (°C)",
+			"quantile_05": "Q05 (°C)",
+			"quantile_50": "Q50 (°C)",
+			"quantile_95": "Q95 (°C)",
+			"prediction_range_90_width": "90% width (°C)",
 		}
 	)
 	prediction_ranges = prediction_ranges[
-		["region", "period", "Mean warming (C)", "Q05 (C)", "Q50 (C)", "Q95 (C)", "90% width (C)"]
+		[
+			"region",
+			"period",
+			"Mean warming (°C)",
+			"Q05 (°C)",
+			"Q50 (°C)",
+			"Q95 (°C)",
+			"90% width (°C)",
+		]
 	]
 
 	bootstrap_ci_width = (
@@ -263,7 +277,7 @@ def write_report_table_csvs(
 	}
 
 	for filename, frame in file_map.items():
-		frame.to_csv(target_dir / filename, index=False, encoding="utf-8")
+		frame.to_csv(target_dir / filename, index=False, encoding="utf-8-sig")
 
 	return target_dir, len(file_map)
 

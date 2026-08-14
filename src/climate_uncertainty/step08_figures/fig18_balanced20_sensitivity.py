@@ -48,8 +48,8 @@ def _scatter_one_to_one(
 	axis.plot([lo, hi], [lo, hi], linestyle="--", linewidth=1.2, color="#111827")
 	axis.set_xlim(lo, hi)
 	axis.set_ylim(lo, hi)
-	axis.set_xlabel("Full-member estimate")
-	axis.set_ylabel("Balanced 20-member estimate")
+	axis.set_xlabel("Full-member estimate", fontsize=scaled_fontsize(11))
+	axis.set_ylabel("Balanced 20-member estimate", fontsize=scaled_fontsize(11))
 	axis.set_title(title, fontsize=scaled_fontsize(11))
 	axis.grid(True, linestyle=":", alpha=0.45)
 
@@ -98,6 +98,10 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 	# Keep y-axis labels only on the left column.
 	axes[1].set_ylabel("")
 	axes[3].set_ylabel("")
+
+	# Remove top-row x-axis labels to reduce label duplication.
+	axes[0].set_xlabel("")
+	axes[1].set_xlabel("")
 
 	# Enforce identical y-label anchor for the left-column subplots.
 	for axis in (axes[0], axes[2]):

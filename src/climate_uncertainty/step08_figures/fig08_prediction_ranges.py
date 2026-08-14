@@ -70,7 +70,10 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 
 		axis.set_yticks(y, [PERIOD_LABELS[p] for p in PERIOD_ORDER])
 		axis.set_xlabel("Regional JJA warming (°C)", fontsize=scaled_fontsize(9))
-		axis.set_title(f"{region} ({inputs.region_names[region]})")
+		axis.set_title(
+			f"{region} ({inputs.region_names[region]})",
+			fontsize=scaled_fontsize(12.5),
+		)
 
 	legend_handles = [
 		plt.Line2D([0], [0], color="#4c78a8", linewidth=1.2, label="Full range (0%-100%)"),

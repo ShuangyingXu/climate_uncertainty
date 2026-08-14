@@ -67,11 +67,14 @@ def generate(inputs: Step08Inputs, output_path: Path) -> Path:
 				alpha=0.9,
 			)
 
-		axis.set_title(f"{region} ({inputs.region_names[region]})")
+		axis.set_title(
+			f"{region} ({inputs.region_names[region]})",
+			fontsize=scaled_fontsize(12.5),
+		)
 		axis.set_xticks(x, tick_labels, rotation=0, ha="center")
 		axis.tick_params(axis="x", labelsize=scaled_fontsize(7))
 
-	axes[0].set_ylabel("Model forced-response warming (°C)", fontsize=scaled_fontsize(9))
+	axes[0].set_ylabel("Model forced-response warming (°C)", fontsize=scaled_fontsize(10.5))
 
 	handles, labels = axes[0].get_legend_handles_labels()
 	fig.legend(handles, labels, loc="lower center", ncol=3, frameon=True)
